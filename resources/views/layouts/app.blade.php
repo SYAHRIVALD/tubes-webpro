@@ -360,7 +360,6 @@
                 
                 @if(auth()->user()->isDosen())
                     <a href="{{ route('presences.index') }}" class="{{ request()->routeIs('presences.*') ? 'active' : '' }}">Presensi</a>
-                    <a href="{{ route('dosen.matkuls.index') }}" class="{{ request()->routeIs('dosen.matkuls.*') ? 'active' : '' }}">Mata Kuliah</a>
                     <a href="{{ route('dosen.schedule.index') }}" class="{{ request()->routeIs('dosen.schedule.*') ? 'active' : '' }}">Jadwal</a>
                     <a href="{{ route('dosen.enrollments.index') }}" class="{{ request()->routeIs('dosen.enrollments.*') ? 'active' : '' }}">Enrollment</a>
                     <a href="{{ route('dosen.reports.index') }}" class="{{ request()->routeIs('dosen.reports.*') ? 'active' : '' }}">Laporan</a>
