@@ -17,16 +17,27 @@ class AuthController extends Controller
         $request->validate([
             'email' => 'required|email',
             'password' => 'required',
+            'user_type' => 'required|in:dosen,mahasiswa',
         ]);
 
         $email = $request->email;
         $password = $request->password;
+        $userType = $request->user_type;
         $remember = $request->has('remember');
         
         if (Auth::attempt(['email' => $email, 'password' => $password], $remember)) {
             $request->session()->regenerate();
             
             $user = auth()->user();
+            
+            // Check if selected user type matches the user's actual role
+            if ($user->role !== $userType) {
+                Auth::logout();
+                return back()->withErrors([
+                    'email' => 'Akun ini tidak memiliki akses sebagai ' . ($userType === 'dosen' ? 'Dosen' : 'Mahasiswa'),
+                ])->withInput();
+            }
+            
             if ($user->role == 'dosen') {
                 return redirect()->route('dosen.dashboard');
             } else {

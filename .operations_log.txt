@@ -1,0 +1,17 @@
+Operations performed (automated by assistant):
+- .env created from .env.example
+- php artisan key:generate run
+- composer install
+- npm run build
+- php artisan migrate (all migrations ran)
+- php artisan storage:link created
+- php artisan db:seed attempted; failed due to duplicate entries in users table (seed skipped). To reseed from scratch run: `php artisan migrate:fresh --seed` (destroys data).
+- php artisan serve started (server running at http://127.0.0.1:8000)
+
+Notes:
+- Default seeded login credentials (if seed previously ran) — Dosen: dosen@example.com / password123; Mahasiswa: mahasiswa@example.com / password123
+- To recreate DB from scratch (warning: destructive):
+  php artisan migrate:fresh --seed
+
+If you want me to reseed from scratch, say "reseed" and I will run `php artisan migrate:fresh --seed` (this will delete existing data).
+
