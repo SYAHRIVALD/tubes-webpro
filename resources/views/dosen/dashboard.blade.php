@@ -9,13 +9,16 @@
         <div class="col-12">
             <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center">
                 <div class="mb-3 mb-sm-0">
-                    <h1 class="h3 mb-1" style="font-weight:700;color:var(--primary);">👨‍🏫 Dashboard Dosen</h1>
+                    <h1 class="h3 mb-1 dashboard-heading">
+                        <img src="{{ asset('images/logo-dosen.svg') }}" alt="Ikon Dosen" class="dashboard-logo-img">
+                        <span>Dashboard Dosen</span>
+                    </h1>
                     <p class="mb-0 text-muted small">Selamat datang, {{ auth()->user()->name }}</p>
                 </div>
                 <div class="d-flex flex-column flex-sm-row gap-1 w-100 w-sm-auto">
-                    <a href="{{ route('dosen.matkuls.create') }}" class="btn btn-primary btn-sm">➕ Tambah</a>
-                    <a href="{{ route('dosen.izin.index') }}" class="btn btn-secondary btn-sm">✅ Validasi</a>
-                    <a href="{{ route('dosen.qr-code') }}" class="btn btn-success btn-sm">📱 QR</a>
+                    <a href="{{ route('dosen.matkuls.create') }}" class="btn btn-primary btn-sm">Tambah</a>
+                    <a href="{{ route('dosen.izin.index') }}" class="btn btn-secondary btn-sm">Validasi</a>
+                    <a href="{{ route('dosen.qr-code') }}" class="btn btn-success btn-sm">QR Code</a>
                 </div>
             </div>
         </div>

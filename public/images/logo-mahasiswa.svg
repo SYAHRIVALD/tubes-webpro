@@ -1,0 +1,24 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <!-- Lingkaran luar -->
+  <circle cx="32" cy="32" r="30" fill="#ffffff" stroke="#111827" stroke-width="2"/>
+
+  <!-- Kepala mahasiswa -->
+  <circle cx="32" cy="24" r="6" fill="#ffffff" stroke="#111827" stroke-width="2"/>
+
+  <!-- Topi wisuda sederhana -->
+  <polygon points="22,21 32,16 42,21 32,26"
+           fill="#ffffff" stroke="#111827" stroke-width="2"/>
+  <line x1="32" y1="26" x2="32" y2="29" stroke="#111827" stroke-width="2"/>
+
+  <!-- Badan mahasiswa (lebih simple dari dosen) -->
+  <path d="M24 38
+           C24 33 27 30 32 30
+           C37 30 40 33 40 38
+           L40 44
+           L36 47
+           L28 47
+           L24 44 Z"
+        fill="#ffffff" stroke="#111827" stroke-width="2"/>
+</svg>
+
+

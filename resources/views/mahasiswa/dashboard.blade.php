@@ -9,12 +9,15 @@
         <div class="col-12">
             <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center">
                 <div class="mb-3 mb-sm-0">
-                    <h1 class="h3 mb-1" style="font-weight:700;color:var(--primary);">📊 Dashboard Mahasiswa</h1>
+                    <h1 class="h3 mb-1 dashboard-heading">
+                        <img src="{{ asset('images/logo-mahasiswa.svg') }}" alt="Ikon Mahasiswa" class="dashboard-logo-img">
+                        <span>Dashboard Mahasiswa</span>
+                    </h1>
                     <p class="mb-0 text-muted small">Selamat datang, {{ $mahasiswa->user->name }}</p>
                 </div>
                 <div class="d-flex flex-column flex-sm-row gap-1 w-100 w-sm-auto">
-                    <a href="{{ route('mahasiswa.izin.create') }}" class="btn btn-primary btn-sm">📝 Ajukan</a>
-                    <a href="{{ route('mahasiswa.scan.index') }}" class="btn btn-success btn-sm">📷 Scan</a>
+                    <a href="{{ route('mahasiswa.izin.create') }}" class="btn btn-primary btn-sm">Ajukan</a>
+                    <a href="{{ route('mahasiswa.scan.index') }}" class="btn btn-success btn-sm">Scan QR</a>
                 </div>
             </div>
         </div>
@@ -95,8 +98,7 @@
                             <div class="col-6 col-md-3">
                                 <div class="card text-center border-0" style="background: linear-gradient(135deg, #d4edda, #c3e6cb);border-radius:10px;">
                                     <div class="card-body py-2">
-                                        <div class="mb-1 small">✅</div>
-                                        <div class="text-success fw-bold fs-5">{{ $selectedData['hadir'] }}</div>
+                                        <div class="attendance-number">{{ $selectedData['hadir'] }}</div>
                                         <small class="text-muted small">Hadir</small>
                                     </div>
                                 </div>
@@ -104,8 +106,7 @@
                             <div class="col-6 col-md-3">
                                 <div class="card text-center border-0" style="background: linear-gradient(135deg, #fff3cd, #ffeaa7);border-radius:10px;">
                                     <div class="card-body py-2">
-                                        <div class="mb-1 small">📝</div>
-                                        <div class="text-warning fw-bold fs-5">{{ $selectedData['izin'] }}</div>
+                                        <div class="attendance-number">{{ $selectedData['izin'] }}</div>
                                         <small class="text-muted small">Izin</small>
                                     </div>
                                 </div>
@@ -113,8 +114,7 @@
                             <div class="col-6 col-md-3">
                                 <div class="card text-center border-0" style="background: linear-gradient(135deg, #d1ecf1, #bee5eb);border-radius:10px;">
                                     <div class="card-body py-2">
-                                        <div class="mb-1 small">🤒</div>
-                                        <div class="text-info fw-bold fs-5">{{ $selectedData['sakit'] }}</div>
+                                        <div class="attendance-number">{{ $selectedData['sakit'] }}</div>
                                         <small class="text-muted small">Sakit</small>
                                     </div>
                                 </div>
@@ -122,9 +122,9 @@
                             <div class="col-6 col-md-3">
                                 <div class="card text-center border-0" style="background: linear-gradient(135deg, #f8d7da, #f5c6cb);border-radius:10px;">
                                     <div class="card-body py-2">
-                                        <div class="mb-1 small">❌</div>
-                                        <div class="text-danger fw-bold fs-5">{{ $selectedData['alpha'] }}</div>
+                                        <div class="attendance-number">{{ $selectedData['alpha'] }}</div>
                                         <small class="text-muted small">Alpha</small>
+                                    </div>
                                 </div>
                             </div>
                         </div>

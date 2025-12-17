@@ -166,36 +166,34 @@
                         <div class="row">
                             @foreach($classComparison as $comparison)
                             <div class="col-md-6 col-lg-4 mb-4">
-                                <div class="card h-100 border-0 shadow-sm">
-                                    <div class="card-body">
-                                        <h6 class="card-title text-primary">{{ $comparison['course_name'] }}</h6>
+                                <div class="card h-100 border-0 shadow-sm class-comparison-card">
+                                    <div class="card-body d-flex flex-column justify-content-between">
+                                        <div>
+                                            <h6 class="card-title text-primary mb-3">{{ $comparison['course_name'] }}</h6>
 
-                                        <div class="row text-center mb-3">
-                                            <div class="col-6">
-                                                <div class="p-2 bg-primary bg-opacity-10 rounded">
-                                                    <div class="h5 mb-0 text-primary">{{ $comparison['student_rate'] }}%</div>
-                                                    <small class="text-muted">Anda</small>
+                                            <div class="d-flex justify-content-between text-center mb-3">
+                                                <div class="flex-fill me-2">
+                                                    <div class="class-comparison-value text-primary">{{ $comparison['student_rate'] }}%</div>
+                                                    <div class="class-comparison-label">Anda</div>
                                                 </div>
-                                            </div>
-                                            <div class="col-6">
-                                                <div class="p-2 bg-secondary bg-opacity-10 rounded">
-                                                    <div class="h5 mb-0 text-secondary">{{ $comparison['class_rate'] }}%</div>
-                                                    <small class="text-muted">Kelas</small>
+                                                <div class="flex-fill ms-2">
+                                                    <div class="class-comparison-value text-secondary">{{ $comparison['class_rate'] }}%</div>
+                                                    <div class="class-comparison-label">Kelas</div>
                                                 </div>
                                             </div>
                                         </div>
 
-                                        <div class="text-center">
+                                        <div class="text-center mt-1">
                                             @if($comparison['difference'] > 0)
-                                                <span class="badge bg-success">
-                                                    <i class="fas fa-arrow-up me-1"></i>+{{ $comparison['difference'] }}% dari rata-rata kelas
+                                                <span class="badge bg-success class-comparison-badge">
+                                                    <i class="fas fa-arrow-up me-1"></i>+{{ $comparison['difference'] }}% di atas rata-rata kelas
                                                 </span>
                                             @elseif($comparison['difference'] < 0)
-                                                <span class="badge bg-warning">
-                                                    <i class="fas fa-arrow-down me-1"></i>{{ $comparison['difference'] }}% dari rata-rata kelas
+                                                <span class="badge bg-warning class-comparison-badge">
+                                                    <i class="fas fa-arrow-down me-1"></i>{{ $comparison['difference'] }}% di bawah rata-rata kelas
                                                 </span>
                                             @else
-                                                <span class="badge bg-info">
+                                                <span class="badge bg-info class-comparison-badge">
                                                     <i class="fas fa-equals me-1"></i>Sama dengan rata-rata kelas
                                                 </span>
                                             @endif
@@ -272,4 +270,31 @@ new Chart(attendanceTrendsCtx, {
     }
 });
 </script>
+<style>
+.class-comparison-card {
+    border-radius: 12px;
+}
+.class-comparison-value {
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+.class-comparison-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #6E6E6E;
+}
+.class-comparison-badge {
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 0.8rem;
+    white-space: normal;
+    line-height: 1.3;
+}
+@media (max-width: 992px) {
+    .class-comparison-value {
+        font-size: 1.2rem;
+    }
+}
+</style>
 @endsection
