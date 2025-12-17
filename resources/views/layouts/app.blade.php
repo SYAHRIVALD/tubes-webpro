@@ -198,14 +198,14 @@
             flex-direction: row !important;
             align-items: center !important;
             flex-wrap: nowrap !important;
-            margin: 0 8px;
-            gap: 2px; /* Very close spacing */
+            margin: 0 6px;
+            gap: 1px; /* Very close spacing */
         }
 
         .nav-link {
             color: #ffffff !important; /* White text */
             text-decoration: none;
-            padding: 8px 12px; /* Reduced padding */
+            padding: 8px 8px; /* Reduced padding */
             border-radius: 6px;
             transition: all 0.2s ease;
             font-weight: 500;
@@ -229,7 +229,7 @@
         .nav-actions {
             display: flex;
             align-items: center;
-            gap: 4px; /* Very close spacing */
+            gap: 2px; /* Very close spacing */
             flex-shrink: 0;
         }
 
@@ -547,9 +547,7 @@
                 <div class="nav-links d-flex align-items-center">
                     <div class="logo">KITPEYUT UNIVERSITY</div>
 
-                    <a href="{{ route('dashboard') }}" class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-                        Dashboard
-                    </a>
+                   
 
                     <!-- Notifications -->
                     <div class="dropdown">
@@ -575,6 +573,10 @@
                             <li><a class="dropdown-item" href="{{ route('notifications.index') }}">Lihat Semua</a></li>
                         </ul>
                     </div>
+
+                    <a href="{{ route('dashboard') }}" class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                        Dashboard
+                    </a>
 
                     <a href="{{ auth()->user()->isDosen() ? route('dosen.enrollments.index') : route('mahasiswa.enrollments.index') }}" class="nav-link {{ request()->routeIs('dosen.enrollments.*', 'mahasiswa.enrollments.*') ? 'active' : '' }}">
                         Enrollment

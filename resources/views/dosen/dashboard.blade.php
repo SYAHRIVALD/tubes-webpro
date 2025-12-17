@@ -3,25 +3,19 @@
 @section('title', 'Dashboard Dosen')
 
 @section('content')
-<div class="container-fluid">
+<div class="container-fluid page-enter">
     <!-- Header Section -->
-    <div class="row mb-4">
+    <div class="row mb-3">
         <div class="col-12">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <h1 class="h2 mb-1" style="font-weight:700;color:var(--primary);">👨‍🏫 Dashboard Dosen</h1>
-                    <p class="mb-0 text-muted">Selamat datang, {{ auth()->user()->name }}</p>
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center">
+                <div class="mb-3 mb-sm-0">
+                    <h1 class="h3 mb-1" style="font-weight:700;color:var(--primary);">👨‍🏫 Dashboard Dosen</h1>
+                    <p class="mb-0 text-muted small">Selamat datang, {{ auth()->user()->name }}</p>
                 </div>
-                <div class="d-flex gap-2">
-                    <a href="{{ route('dosen.matkuls.create') }}" class="btn btn-primary shadow-sm">
-                        ➕ Tambah Mata Kuliah
-                    </a>
-                    <a href="{{ route('dosen.izin.index') }}" class="btn btn-secondary shadow-sm">
-                        ✅ Validasi Izin
-                    </a>
-                    <a href="{{ route('dosen.qr-code') }}" class="btn btn-success shadow-sm">
-                        📱 QR Code
-                    </a>
+                <div class="d-flex flex-column flex-sm-row gap-1 w-100 w-sm-auto">
+                    <a href="{{ route('dosen.matkuls.create') }}" class="btn btn-primary btn-sm">➕ Tambah</a>
+                    <a href="{{ route('dosen.izin.index') }}" class="btn btn-secondary btn-sm">✅ Validasi</a>
+                    <a href="{{ route('dosen.qr-code') }}" class="btn btn-success btn-sm">📱 QR</a>
                 </div>
             </div>
         </div>
@@ -29,8 +23,8 @@
 
     <!-- Quick Stats -->
     <div class="row mb-4">
-        <div class="col-md-6 mb-3">
-            <div class="card text-white shadow-sm border-0" style="background: linear-gradient(135deg, var(--primary), var(--primary-dark));border-radius:15px;">
+        <div class="col-12 col-md-6 mb-3">
+            <div class="card text-white border-0" style="background: linear-gradient(135deg, var(--primary), var(--primary-dark));border-radius:15px;">
                 <div class="card-body text-center py-4">
                     <div class="mb-2" style="font-size:2rem;">📚</div>
                     <h3 class="mb-1">{{ $matkuls->count() }}</h3>
@@ -38,8 +32,8 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-6 mb-3">
-            <div class="card text-white shadow-sm border-0" style="background: linear-gradient(135deg, var(--success), #059669);border-radius:15px;">
+        <div class="col-12 col-md-6 mb-3">
+            <div class="card text-white border-0" style="background: linear-gradient(135deg, var(--success), #059669);border-radius:15px;">
                 <div class="card-body text-center py-4">
                     <div class="mb-2" style="font-size:2rem;">👥</div>
                     <h3 class="mb-1">{{ $totalMahasiswa }}</h3>
@@ -51,24 +45,24 @@
 
     <!-- Today's Courses -->
     @if(isset($todaysMatkuls) && $todaysMatkuls->count() > 0)
-    <div class="row mb-4">
+    <div class="row mb-3">
         <div class="col-12">
-            <div class="card shadow-sm border-0" style="border-radius:15px;">
-                <div class="card-header bg-light border-0" style="border-radius:15px 15px 0 0;">
-                    <h5 class="mb-0 text-primary">📅 Mata Kuliah Hari Ini</h5>
+            <div class="card border-0" style="border-radius:12px;">
+                <div class="card-header bg-light border-0" style="border-radius:12px 12px 0 0;">
+                    <h6 class="mb-0 text-primary">📅 Mata Kuliah Hari Ini</h6>
                 </div>
-                <div class="card-body">
-                    <div class="row">
+                <div class="card-body p-3">
+                    <div class="row g-2">
                         @foreach($todaysMatkuls as $m)
-                        <div class="col-md-6 mb-3">
-                            <div class="d-flex justify-content-between align-items-center p-3 border rounded shadow-sm bg-light" style="border-radius:12px;">
-                                <div>
-                                    <div class="fw-semibold text-primary">{{ $m->kode }} - {{ $m->nama }}</div>
+                        <div class="col-12 col-md-6 mb-2">
+                            <div class="d-flex justify-content-between align-items-center p-2 border rounded bg-light" style="border-radius:10px;">
+                                <div class="flex-grow-1">
+                                    <div class="fw-semibold text-primary small">{{ $m->kode }} - {{ $m->nama }}</div>
                                     <small class="text-muted">{{ ucfirst($m->hari) }} @if($m->jam) | {{ $m->jam }} @endif</small>
                                 </div>
-                                <div class="d-flex gap-2">
-                                    <a href="{{ route('presences.index', ['matkul_id' => $m->id]) }}" class="btn btn-sm btn-outline-primary">📊 Presensi</a>
-                                    <a href="{{ route('dosen.qr-code', ['matkul_id' => $m->id]) }}" class="btn btn-sm btn-success">📱 QR</a>
+                                <div class="d-flex gap-1">
+                                    <a href="{{ route('presences.index', ['matkul_id' => $m->id]) }}" class="btn btn-sm btn-outline-primary">📊</a>
+                                    <a href="{{ route('dosen.qr-code', ['matkul_id' => $m->id]) }}" class="btn btn-sm btn-success">📱</a>
                                 </div>
                             </div>
                         </div>
@@ -83,46 +77,46 @@
     <!-- Courses Table -->
     <div class="row">
         <div class="col-12">
-            <div class="card shadow-sm border-0" style="border-radius:15px;">
-                <div class="card-header bg-light border-0" style="border-radius:15px 15px 0 0;">
-                    <h5 class="mb-0 text-primary">📚 Mata Kuliah</h5>
+            <div class="card border-0" style="border-radius:12px;">
+                <div class="card-header bg-light border-0" style="border-radius:12px 12px 0 0;">
+                    <h6 class="mb-0 text-primary">📚 Mata Kuliah</h6>
                 </div>
-                <div class="card-body">
+                <div class="card-body p-3">
                     <div class="table-responsive">
-                        <table class="table table-hover">
+                        <table class="table table-hover table-sm">
                             <thead class="table-light">
                                 <tr>
-                                    <th>📚 Kode</th>
-                                    <th>📖 Nama</th>
-                                    <th>👥 Mahasiswa</th>
-                                    <th>📊 Kehadiran</th>
-                                    <th>⚙️ Aksi</th>
+                                    <th class="small">📚 Kode</th>
+                                    <th class="small">📖 Nama</th>
+                                    <th class="small">👥 Mahasiswa</th>
+                                    <th class="small">📊 Kehadiran</th>
+                                    <th class="small">⚙️ Aksi</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @forelse($matkuls as $matkul)
                                 <tr>
-                                    <td class="fw-semibold">{{ $matkul->kode }}</td>
-                                    <td>{{ $matkul->nama }}</td>
-                                    <td>{{ $mahasiswaCounts[$matkul->id] ?? 0 }}</td>
-                                    <td class="fw-semibold">{{ $attendanceStats[$matkul->id] ?? 0 }}%</td>
+                                    <td class="fw-semibold small">{{ $matkul->kode }}</td>
+                                    <td class="small">{{ $matkul->nama }}</td>
+                                    <td class="small">{{ $mahasiswaCounts[$matkul->id] ?? 0 }}</td>
+                                    <td class="fw-semibold small">{{ $attendanceStats[$matkul->id] ?? 0 }}%</td>
                                     <td>
                                         <div class="d-flex gap-1">
-                                            <a href="{{ route('presences.index', ['matkul_id' => $matkul->id]) }}" class="btn btn-sm btn-outline-primary">📊 Presensi</a>
-                                            <a href="{{ route('dosen.matkuls.edit', $matkul->id) }}" class="btn btn-sm btn-warning">✏️ Edit</a>
+                                            <a href="{{ route('presences.index', ['matkul_id' => $matkul->id]) }}" class="btn btn-sm btn-outline-primary btn-xs">📊</a>
+                                            <a href="{{ route('dosen.matkuls.edit', $matkul->id) }}" class="btn btn-sm btn-warning btn-xs">✏️</a>
                                             <form action="{{ route('dosen.matkuls.destroy', $matkul->id) }}" method="POST" class="d-inline">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Hapus mata kuliah ini?')">🗑️ Hapus</button>
+                                                <button type="submit" class="btn btn-sm btn-danger btn-xs" onclick="return confirm('Hapus mata kuliah ini?')">🗑️</button>
                                             </form>
                                         </div>
                                     </td>
                                 </tr>
                                 @empty
                                 <tr>
-                                    <td colspan="5" class="text-center text-muted py-4">
-                                        <div style="font-size:2rem;margin-bottom:1rem;">📚</div>
-                                        <p class="mb-0">Tidak ada mata kuliah</p>
+                                    <td colspan="5" class="text-center text-muted py-3">
+                                        <div style="font-size:1.5rem;margin-bottom:0.5rem;">📚</div>
+                                        <p class="mb-0 small">Tidak ada mata kuliah</p>
                                         <small>Silakan tambah mata kuliah baru</small>
                                     </td>
                                 </tr>
@@ -137,14 +131,14 @@
 
     <!-- Chart Section -->
     @if(count($chartLabels) > 0)
-    <div class="row mt-4">
+    <div class="row mt-3">
         <div class="col-12">
-            <div class="card shadow-sm border-0" style="border-radius:15px;">
-                <div class="card-header bg-light border-0" style="border-radius:15px 15px 0 0;">
-                    <h5 class="mb-0 text-primary">📈 Grafik Kehadiran</h5>
+            <div class="card border-0" style="border-radius:12px;">
+                <div class="card-header bg-light border-0" style="border-radius:12px 12px 0 0;">
+                    <h6 class="mb-0 text-primary">📈 Grafik Kehadiran</h6>
                 </div>
-                <div class="card-body">
-                    <canvas id="attendanceChart" style="max-height: 300px;"></canvas>
+                <div class="card-body p-3">
+                    <canvas id="attendanceChart" style="max-height: 250px;"></canvas>
                 </div>
             </div>
         </div>
