@@ -21,32 +21,43 @@
             --dark: #1e293b;
         }
 
+        * {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
         body {
             background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #7dd3fc 100%) !important;
             font-family: 'Inter', sans-serif;
             min-height: 100vh;
+            text-rendering: optimizeLegibility;
+        }
+
+        /* GPU acceleration for animated elements */
+        .card-premium, .stat-card, .btn, .nav-link, .alert {
+            backface-visibility: hidden;
+            perspective: 1000px;
         }
 
         .card-premium {
             background: linear-gradient(145deg, #ffffff 0%, #f0f9ff 100%);
             border: 1px solid rgba(59, 130, 246, 0.1);
             border-radius: 16px;
-            box-shadow: 0 10px 40px rgba(59, 130, 246, 0.15);
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.12);
             padding: 24px;
-            backdrop-filter: blur(10px);
         }
 
         .stat-card {
             background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
             border: 1px solid rgba(59, 130, 246, 0.1);
             border-radius: 16px;
-            box-shadow: 0 8px 32px rgba(59, 130, 246, 0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 16px rgba(59, 130, 246, 0.08);
+            transition: transform 0.15s ease-out;
+            will-change: transform;
         }
 
         .stat-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 48px rgba(59, 130, 246, 0.2);
+            transform: translate3d(0, -3px, 0);
         }
 
         .table-modern {
@@ -63,7 +74,7 @@
         }
 
         .table-modern tbody tr {
-            transition: background-color 0.3s ease;
+            transition: background-color 0.1s ease-out;
         }
 
         .table-modern tbody tr:hover {
@@ -90,46 +101,43 @@
             background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%) !important;
             border: none !important;
             border-radius: 12px !important;
-            box-shadow: 0 4px 16px rgba(29, 78, 216, 0.3);
-            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(29, 78, 216, 0.25);
+            transition: transform 0.12s ease-out, box-shadow 0.12s ease-out;
         }
 
         .btn-primary:hover {
-            background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%) !important;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(29, 78, 216, 0.4);
+            transform: translate3d(0, -1px, 0);
+            box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
         }
 
         .btn-secondary {
             background: linear-gradient(135deg, #64748b 0%, #475569 100%) !important;
             border: none !important;
             border-radius: 12px !important;
-            box-shadow: 0 4px 16px rgba(100, 116, 139, 0.3);
-            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(100, 116, 139, 0.25);
+            transition: transform 0.12s ease-out, box-shadow 0.12s ease-out;
         }
 
         .btn-secondary:hover {
-            background: linear-gradient(135deg, #475569 0%, #334155 100%) !important;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(100, 116, 139, 0.4);
+            transform: translate3d(0, -1px, 0);
+            box-shadow: 0 4px 12px rgba(100, 116, 139, 0.3);
         }
 
         .btn-logout {
             color: #fff !important;
             font-weight: 500;
-            transition: 0.3s ease;
+            transition: opacity 0.1s ease-out;
         }
 
         .btn-logout:hover {
-            opacity: 1;
-            transform: translateY(-2px);
+            opacity: 0.9;
         }
 
         .form-control {
             border: 2px solid #e2e8f0;
             border-radius: 12px;
             padding: 12px 16px;
-            transition: all 0.3s ease;
+            transition: border-color 0.1s ease-out, box-shadow 0.1s ease-out;
         }
 
         .form-control:focus {
@@ -203,11 +211,11 @@
         }
 
         .nav-link {
-            color: #ffffff !important; /* White text */
+            color: #ffffff !important;
             text-decoration: none;
-            padding: 8px 8px; /* Reduced padding */
+            padding: 8px 8px;
             border-radius: 6px;
-            transition: all 0.2s ease;
+            transition: background-color 0.1s ease-out;
             font-weight: 500;
             font-size: 0.9rem;
             white-space: nowrap;
@@ -251,7 +259,7 @@
 
         .notification-menu .dropdown-item {
             padding: 12px 16px;
-            transition: background-color 0.2s ease;
+            transition: background-color 0.08s ease-out;
             color: #374151;
         }
 
@@ -261,10 +269,10 @@
 
         /* Notification Button */
         .nav-notification-btn {
-            color: #ffffff !important; /* White */
+            color: #ffffff !important;
             padding: 8px 12px;
             border-radius: 6px;
-            transition: all 0.2s ease;
+            transition: background-color 0.1s ease-out;
             position: relative;
             border: none;
             background: transparent;
@@ -300,7 +308,7 @@
             border-radius: 6px;
             padding: 6px 16px;
             font-weight: 500;
-            transition: all 0.2s ease;
+            transition: background-color 0.1s ease-out, border-color 0.1s ease-out, color 0.1s ease-out;
         }
 
         .btn-outline-light:hover {
@@ -364,178 +372,75 @@
                 display: block !important;
                 background: none;
                 border: none;
-                color: #ffffff; /* White */
+                color: #ffffff;
                 font-size: 1.2rem;
                 padding: 8px;
                 border-radius: 6px;
-                transition: all 0.2s ease;
                 margin-right: 12px;
             }
-
-            .mobile-menu-toggle:hover {
-                background: rgba(255, 255, 255, 0.1);
-            }
         }
 
-        /* ===== ANIMATIONS ===== */
-        @keyframes slideInLeft {
-            from {
-                transform: translateX(-100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
+        /* ===== OPTIMIZED ANIMATIONS ===== */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate3d(0, 10px, 0); }
+            to { opacity: 1; transform: translate3d(0, 0, 0); }
         }
 
-        @keyframes slideInRight {
-            from {
-                transform: translateX(100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translate3d(-20px, 0, 0); }
+            to { opacity: 1; transform: translate3d(0, 0, 0); }
         }
 
-        @keyframes scaleInCenter {
-            from {
-                transform: scale(0);
-                opacity: 0;
-            }
-            to {
-                transform: scale(1);
-                opacity: 1;
-            }
-        }
-
-        @keyframes slideInTop {
-            from {
-                transform: translateY(-100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-
-        @keyframes swingInRightFwd {
-            0% {
-                transform: rotateY(100deg);
-                transform-origin: 0% 50%;
-                opacity: 0;
-            }
-            100% {
-                transform: rotateY(0);
-                transform-origin: 0% 50%;
-                opacity: 1;
-            }
-        }
-
-        @keyframes fadeInUp {
-            from {
-                transform: translateY(30px);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-
-        @keyframes bounceIn {
-            0% {
-                transform: scale(0.3);
-                opacity: 0;
-            }
-            50% {
-                transform: scale(1.05);
-            }
-            70% {
-                transform: scale(0.9);
-            }
-            100% {
-                transform: scale(1);
-                opacity: 1;
-            }
-        }
-
-        @keyframes zoomIn {
-            from {
-                transform: scale(0.8);
-                opacity: 0;
-            }
-            to {
-                transform: scale(1);
-                opacity: 1;
-            }
-        }
-
-        /* Animation Classes */
-        .animate-slideInLeft {
-            animation: slideInLeft 0.5s ease-out forwards;
-        }
-
-        .animate-slideInRight {
-            animation: slideInRight 0.5s ease-out forwards;
-        }
-
-        .animate-scaleInCenter {
-            animation: scaleInCenter 0.5s ease-out forwards;
-        }
-
+        /* Animation Classes - Simplified & Faster */
+        .animate-slideInLeft,
+        .animate-slideInRight,
         .animate-slideInTop {
-            animation: slideInTop 0.5s ease-out forwards;
+            animation: slideIn 0.25s ease-out forwards;
+        }
+
+        .animate-scaleInCenter,
+        .animate-zoomIn,
+        .animate-bounceIn {
+            animation: fadeIn 0.2s ease-out forwards;
         }
 
         .animate-swingInRightFwd {
-            animation: swingInRightFwd 0.5s ease-out forwards;
+            animation: fadeIn 0.25s ease-out forwards;
         }
 
         .animate-fadeInUp {
-            animation: fadeInUp 0.6s ease-out forwards;
+            animation: fadeIn 0.2s ease-out forwards;
         }
 
-        .animate-bounceIn {
-            animation: bounceIn 0.8s ease-out forwards;
-        }
+        /* Staggered animations - Reduced delays */
+        .animate-delay-100 { animation-delay: 0.03s; }
+        .animate-delay-200 { animation-delay: 0.06s; }
+        .animate-delay-300 { animation-delay: 0.09s; }
+        .animate-delay-400 { animation-delay: 0.12s; }
+        .animate-delay-500 { animation-delay: 0.15s; }
 
-        .animate-zoomIn {
-            animation: zoomIn 0.5s ease-out forwards;
-        }
-
-        /* Staggered animations */
-        .animate-delay-100 { animation-delay: 0.1s; }
-        .animate-delay-200 { animation-delay: 0.2s; }
-        .animate-delay-300 { animation-delay: 0.3s; }
-        .animate-delay-400 { animation-delay: 0.4s; }
-        .animate-delay-500 { animation-delay: 0.5s; }
-
-        /* Page entrance animations */
+        /* Page entrance - Faster */
         .page-enter {
-            animation: fadeInUp 0.8s ease-out forwards;
+            animation: fadeIn 0.25s ease-out forwards;
         }
 
         .card-enter {
-            animation: zoomIn 0.6s ease-out forwards;
+            animation: fadeIn 0.2s ease-out forwards;
         }
 
         .stagger-children > * {
             opacity: 0;
-            animation: fadeInUp 0.6s ease-out forwards;
+            animation: fadeIn 0.2s ease-out forwards;
         }
 
-        .stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
-        .stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
-        .stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
-        .stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
-        .stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
-        .stagger-children > *:nth-child(6) { animation-delay: 0.6s; }
-        .stagger-children > *:nth-child(7) { animation-delay: 0.7s; }
-        .stagger-children > *:nth-child(8) { animation-delay: 0.8s; }
+        .stagger-children > *:nth-child(1) { animation-delay: 0.02s; }
+        .stagger-children > *:nth-child(2) { animation-delay: 0.04s; }
+        .stagger-children > *:nth-child(3) { animation-delay: 0.06s; }
+        .stagger-children > *:nth-child(4) { animation-delay: 0.08s; }
+        .stagger-children > *:nth-child(5) { animation-delay: 0.1s; }
+        .stagger-children > *:nth-child(6) { animation-delay: 0.12s; }
+        .stagger-children > *:nth-child(7) { animation-delay: 0.14s; }
+        .stagger-children > *:nth-child(8) { animation-delay: 0.16s; }
     </style>
 </head>
 
@@ -640,79 +545,36 @@
     </main>
 
     <script>
-        // Mobile menu toggle - only for very small screens
-        function toggleMobileMenu() {
-            if (window.innerWidth > 576) return;
-
+        (function() {
             const navLinks = document.querySelector('.nav-links');
-            const mobileToggle = document.querySelector('.mobile-menu-toggle i');
-
-            if (navLinks.style.display === 'flex') {
-                navLinks.style.display = 'none';
-                mobileToggle.className = 'fas fa-bars';
-            } else {
-                navLinks.style.display = 'flex';
-                navLinks.style.flexDirection = 'column';
-                navLinks.style.position = 'absolute';
-                navLinks.style.top = '100%';
-                navLinks.style.left = '0';
-                navLinks.style.right = '0';
-                navLinks.style.background = '#1e40af';
-                navLinks.style.padding = '16px';
-                navLinks.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.1)';
-                mobileToggle.className = 'fas fa-times';
-            }
-        }
-
-        // Initialize navbar on page load
-        document.addEventListener('DOMContentLoaded', function() {
             const mobileToggle = document.querySelector('.mobile-menu-toggle');
-            const navLinks = document.querySelector('.nav-links');
+            let resizeTimer;
 
-            if (mobileToggle && navLinks) {
-                if (window.innerWidth <= 576) {
-                    mobileToggle.classList.remove('d-none');
-                    navLinks.style.display = 'none'; // Hide by default on mobile
+            function updateNav(isMobile) {
+                if (!navLinks) return;
+                if (isMobile) {
+                    navLinks.style.cssText = 'display:none';
+                    mobileToggle?.classList.remove('d-none');
                 } else {
-                    mobileToggle.classList.add('d-none');
-                    navLinks.style.display = 'flex'; // Show by default on desktop
+                    navLinks.style.cssText = 'display:flex';
+                    mobileToggle?.classList.add('d-none');
                 }
             }
-        });
 
-        // Handle window resize
-        window.addEventListener('resize', function() {
-            const mobileToggle = document.querySelector('.mobile-menu-toggle');
-            const navLinks = document.querySelector('.nav-links');
+            window.toggleMobileMenu = function() {
+                if (!navLinks || window.innerWidth > 576) return;
+                const isOpen = navLinks.style.display === 'flex';
+                navLinks.style.cssText = isOpen ? 'display:none' : 
+                    'display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:#1e40af;padding:16px';
+            };
 
-            if (mobileToggle && navLinks) {
-                if (window.innerWidth > 576) {
-                    // Desktop/tablet: ensure horizontal layout
-                    navLinks.style.display = 'flex';
-                    navLinks.style.flexDirection = '';
-                    navLinks.style.position = '';
-                    navLinks.style.top = '';
-                    navLinks.style.left = '';
-                    navLinks.style.right = '';
-                    navLinks.style.background = '';
-                    navLinks.style.padding = '';
-                    navLinks.style.boxShadow = '';
-                    mobileToggle.classList.add('d-none');
-                } else {
-                    // Mobile: hide nav, show toggle
-                    navLinks.style.display = 'none';
-                    mobileToggle.classList.remove('d-none');
-                }
-            }
-        });
-                navLinks.style.background = 'transparent';
-                navLinks.style.padding = '0';
-                navLinks.style.boxShadow = 'none';
-                navLinks.style.borderTop = 'none';
-            } else {
-                navLinks.style.display = 'none';
-            }
-        });
+            updateNav(window.innerWidth <= 576);
+
+            window.addEventListener('resize', function() {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => updateNav(window.innerWidth <= 576), 100);
+            });
+        })();
     </script>
 </body>
 </html>
