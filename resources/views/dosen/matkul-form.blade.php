@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', isset($matkul) ? 'Edit Mata Kuliah' : 'Tambah Mata Kuliah')
 @section('content')
-<div class="container" style="max-width:600px;">
+<div class="container-fluid px-4">
     <div class="card mb-4">
         <div class="card-body">
             <h1 class="mb-4" style="font-weight:700;color:var(--primary);">{{ isset($matkul) ? 'Edit Mata Kuliah' : 'Tambah Mata Kuliah' }}</h1>

@@ -608,7 +608,7 @@
     </header>
 
 
-    <main class="container page-enter" style="margin-top:70px;max-width:900px;">
+    <main class="container-fluid page-enter px-4" style="margin-top:70px;">
         @if(session('success'))
             <div class="alert alert-success alert-dismissible fade show shadow-sm animate-fadeInUp">
                 {{ session('success') }}
