@@ -143,5 +143,24 @@ class DashboardController extends Controller
         
         return back()->with('success', 'Enrollment request rejected');
     }
+
+    public function profile()
+    {
+        $user = auth()->user();
+        $matkuls = Matkul::where('dosen_id', $user->id)->with('enrollments')->get();
+        
+        // Hitung total mahasiswa unik
+        $mahasiswaIds = [];
+        foreach ($matkuls as $matkul) {
+            foreach ($matkul->enrollments->where('status', 'approved') as $enrollment) {
+                if (!in_array($enrollment->mahasiswa_id, $mahasiswaIds)) {
+                    $mahasiswaIds[] = $enrollment->mahasiswa_id;
+                }
+            }
+        }
+        $totalMahasiswa = count($mahasiswaIds);
+        
+        return view('dosen.profile', compact('user', 'matkuls', 'totalMahasiswa'));
+    }
 }
 

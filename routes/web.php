@@ -57,6 +57,7 @@ Route::middleware('auth')->group(function () {
 
         // Dashboard
         Route::get('/dashboard', [DosenDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/profile', [DosenDashboardController::class, 'profile'])->name('profile');
         Route::get('/qr-code', [DosenDashboardController::class, 'qrCode'])->name('qr-code');
 
         // Izin mahasiswa

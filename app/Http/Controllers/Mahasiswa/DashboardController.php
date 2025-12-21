@@ -76,19 +76,34 @@ class DashboardController extends Controller
         $user = auth()->user();
         $mahasiswa = $user->mahasiswa;
         
-        return view('mahasiswa.profile', compact('mahasiswa'));
+        // Ambil semua matkuls melalui enrollments (termasuk pending/rejected)
+        $enrollments = \App\Models\Enrollment::where('mahasiswa_id', $mahasiswa->id)
+            ->with(['matkul.dosen', 'matkul.enrollments'])
+            ->get();
+        $matkuls = $enrollments->map(function($enrollment) {
+            return $enrollment->matkul;
+        })->filter();
+        
+        // Hitung total presensi
+        $totalPresensi = Presence::where('mahasiswa_id', $mahasiswa->id)->count();
+        
+        return view('mahasiswa.profile', compact('mahasiswa', 'matkuls', 'totalPresensi'));
     }
 
     public function updateProfile(Request $request)
     {
         $request->validate([
+            'jurusan' => 'nullable|string|max:100',
+            'angkatan' => 'nullable|string|max:10',
             'phone' => 'nullable|string|max:20',
-            'photo' => 'nullable|string|max:255',
+            'photo' => 'nullable|url|max:255',
         ]);
         
         $user = auth()->user();
         $mahasiswa = $user->mahasiswa;
         
+        $mahasiswa->jurusan = $request->jurusan ?? $mahasiswa->jurusan;
+        $mahasiswa->angkatan = $request->angkatan ?? $mahasiswa->angkatan;
         $mahasiswa->phone = $request->phone;
         $mahasiswa->photo = $request->photo;
         $mahasiswa->save();

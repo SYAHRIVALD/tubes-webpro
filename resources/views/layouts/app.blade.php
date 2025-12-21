@@ -495,7 +495,7 @@
                         Analytics
                     </a>
 
-                    <a href="{{ auth()->user()->isDosen() ? route('dashboard') : route('mahasiswa.profile') }}" class="nav-link {{ (!auth()->user()->isDosen() && request()->routeIs('mahasiswa.profile')) ? 'active' : '' }}">
+                    <a href="{{ auth()->user()->isDosen() ? route('dosen.profile') : route('mahasiswa.profile') }}" class="nav-link {{ request()->routeIs('dosen.profile', 'mahasiswa.profile') ? 'active' : '' }}">
                         Profil
                     </a>
 
