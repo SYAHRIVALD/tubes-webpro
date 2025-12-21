@@ -28,6 +28,7 @@ body {
     border-radius: 15px;
     overflow: hidden;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin: 0 auto;
 }
 
 /* Card kiri dan kanan */
@@ -106,6 +107,10 @@ body {
 .form-content {
     width: 100%;
     max-width: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
 
 .form-header {

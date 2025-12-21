@@ -127,11 +127,19 @@ class DashboardController extends Controller
         }
         
         // Create enrollment request
-        \App\Models\Enrollment::create([
+        $enrollment = \App\Models\Enrollment::create([
             'mahasiswa_id' => $mahasiswa->id,
             'matkul_id' => $matkul->id,
             'status' => 'pending'
         ]);
+        
+        // Notify dosen
+        if ($enrollment && $enrollment->matkul && $enrollment->matkul->dosen) {
+            $dosenUser = $enrollment->matkul->dosen; // Matkul->dosen returns User
+            if ($dosenUser) {
+                $dosenUser->notify(new \App\Notifications\EnrollmentRequested($enrollment));
+            }
+        }
         
         return back()->with('success', 'Permintaan enrollment berhasil diajukan');
     }
