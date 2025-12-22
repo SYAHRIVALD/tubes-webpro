@@ -22,9 +22,6 @@
                     <a href="{{ route('dosen.izin.index') }}" class="btn btn-warning btn-md text-white fw-semibold">
                         <i class="fas fa-check-circle me-2"></i>Validasi
                     </a>
-                    <a href="{{ route('dosen.qr-code') }}" class="btn btn-success btn-md text-white fw-semibold">
-                        <i class="fas fa-qrcode me-2"></i>QR Code
-                    </a>
                 </div>
             </div>
         </div>

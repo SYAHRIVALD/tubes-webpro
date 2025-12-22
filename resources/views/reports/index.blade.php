@@ -13,72 +13,60 @@
                     </h4>
                 </div>
                 <div class="card-body">
+                    @if($matkuls->isEmpty())
+                        <div class="text-center py-5">
+                            <i class="fas fa-folder-open fa-3x text-muted mb-3"></i>
+                            <p class="text-muted">Tidak ada mata kuliah yang tersedia.</p>
+                        </div>
+                    @else
                     <div class="row">
                         @foreach($matkuls as $matkul)
                         <div class="col-md-6 col-lg-4 mb-4">
                             <div class="card h-100 border-0 shadow-sm">
                                 <div class="card-body">
                                     <h5 class="card-title text-primary">{{ $matkul->nama }}</h5>
-                                    <p class="card-text text-muted">{{ $matkul->deskripsi }}</p>
+                                    <p class="card-text text-muted small">{{ $matkul->deskripsi ?? 'Tidak ada deskripsi' }}</p>
                                     <div class="mb-3">
                                         <small class="text-muted">
-                                            <i class="fas fa-calendar me-1"></i>{{ $matkul->hari }}
-                                            <i class="fas fa-clock ms-2 me-1"></i>{{ $matkul->jam }}
+                                            <i class="fas fa-calendar me-1"></i>{{ $matkul->hari ?? '-' }}
+                                            <i class="fas fa-clock ms-2 me-1"></i>{{ $matkul->jam ?? '-' }}
                                         </small>
                                     </div>
-                                    <div class="d-grid gap-2">
-                                        <button class="btn btn-outline-primary btn-sm" onclick="generateReport({{ $matkul->id }}, 'pdf')">
-                                            <i class="fas fa-file-pdf me-1"></i>PDF Report
-                                        </button>
-                                        <button class="btn btn-outline-success btn-sm" onclick="generateReport({{ $matkul->id }}, 'excel')">
-                                            <i class="fas fa-file-excel me-1"></i>Excel Report
-                                        </button>
-                                    </div>
+                                    
+                                    <!-- Form Export PDF -->
+                                    <form action="{{ route('dosen.reports.generate') }}" method="POST" class="mb-2">
+                                        @csrf
+                                        <input type="hidden" name="matkul_id" value="{{ $matkul->id }}">
+                                        <input type="hidden" name="type" value="pdf">
+                                        <div class="input-group input-group-sm mb-2">
+                                            <input type="month" name="month" class="form-control" value="{{ date('Y-m') }}">
+                                            <button type="submit" class="btn btn-primary">
+                                                <i class="fas fa-file-pdf me-1"></i>PDF
+                                            </button>
+                                        </div>
+                                    </form>
+                                    
+                                    <!-- Form Export Excel -->
+                                    <form action="{{ route('dosen.reports.generate') }}" method="POST">
+                                        @csrf
+                                        <input type="hidden" name="matkul_id" value="{{ $matkul->id }}">
+                                        <input type="hidden" name="type" value="excel">
+                                        <div class="input-group input-group-sm">
+                                            <input type="month" name="month" class="form-control" value="{{ date('Y-m') }}">
+                                            <button type="submit" class="btn btn-success">
+                                                <i class="fas fa-file-excel me-1"></i>Excel
+                                            </button>
+                                        </div>
+                                    </form>
                                 </div>
                             </div>
                         </div>
                         @endforeach
                     </div>
+                    @endif
                 </div>
             </div>
         </div>
     </div>
 </div>
-
-<!-- Report Generation Modal -->
-<div class="modal fade" id="reportModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header" style="background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%); color: white;">
-                <h5 class="modal-title">Generate Report</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-            </div>
-            <form id="reportForm" method="POST">
-                @csrf
-                <div class="modal-body">
-                    <input type="hidden" name="matkul_id" id="modalMatkulId">
-                    <input type="hidden" name="type" id="modalType">
-
-                    <div class="mb-3">
-                        <label for="month" class="form-label">Bulan</label>
-                        <input type="month" class="form-control" id="month" name="month" value="{{ date('Y-m') }}" required>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-primary">Generate</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-
-<script>
-function generateReport(matkulId, type) {
-    document.getElementById('modalMatkulId').value = matkulId;
-    document.getElementById('modalType').value = type;
-    document.getElementById('reportForm').action = '{{ route("dosen.reports.generate") }}';
-    new bootstrap.Modal(document.getElementById('reportModal')).show();
-}
-</script>
 @endsection
