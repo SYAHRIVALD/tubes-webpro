@@ -49,7 +49,7 @@
         <!-- Monthly Trends Chart -->
         <div class="col-md-8 mb-4">
             <div class="card shadow-lg border-0">
-                <div class="card-header bg-gradient-primary text-white">
+                <div class="card-header" style="background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%); color: white;">
                     <h5 class="card-title mb-0">
                         <i class="fas fa-chart-line me-2"></i>Trend Kehadiran 6 Bulan Terakhir
                     </h5>
@@ -63,7 +63,7 @@
         <!-- Attendance Distribution -->
         <div class="col-md-4 mb-4">
             <div class="card shadow-lg border-0">
-                <div class="card-header bg-gradient-success text-white">
+                <div class="card-header" style="background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%); color: white;">
                     <h5 class="card-title mb-0">
                         <i class="fas fa-chart-pie me-2"></i>Distribusi Kehadiran
                     </h5>
@@ -80,7 +80,7 @@
         <!-- Top Performing Courses -->
         <div class="col-md-6 mb-4">
             <div class="card shadow-lg border-0">
-                <div class="card-header bg-gradient-info text-white">
+                <div class="card-header" style="background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%); color: white;">
                     <h5 class="card-title mb-0">
                         <i class="fas fa-trophy me-2"></i>Mata Kuliah Terbaik
                     </h5>
@@ -110,7 +110,7 @@
         <!-- Student Performance Distribution -->
         <div class="col-md-6 mb-4">
             <div class="card shadow-lg border-0">
-                <div class="card-header bg-gradient-warning text-white">
+                <div class="card-header" style="background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%); color: white;">
                     <h5 class="card-title mb-0">
                         <i class="fas fa-users-cog me-2"></i>Performa Mahasiswa
                     </h5>
@@ -126,7 +126,7 @@
     <div class="row">
         <div class="col-12">
             <div class="card shadow-lg border-0">
-                <div class="card-header bg-gradient-secondary text-white">
+                <div class="card-header" style="background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%); color: white;">
                     <h5 class="card-title mb-0">
                         <i class="fas fa-history me-2"></i>Aktivitas Terbaru
                     </h5>

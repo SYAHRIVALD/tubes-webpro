@@ -15,10 +15,16 @@
                     </h1>
                     <p class="mb-0 text-muted small">Selamat datang, {{ auth()->user()->name }}</p>
                 </div>
-                <div class="d-flex flex-column flex-sm-row gap-1 w-100 w-sm-auto">
-                    <a href="{{ route('dosen.matkuls.create') }}" class="btn btn-primary btn-sm">Tambah</a>
-                    <a href="{{ route('dosen.izin.index') }}" class="btn btn-secondary btn-sm">Validasi</a>
-                    <a href="{{ route('dosen.qr-code') }}" class="btn btn-success btn-sm">QR Code</a>
+                <div class="d-flex flex-column flex-sm-row gap-2 w-100 w-sm-auto">
+                    <a href="{{ route('dosen.matkuls.create') }}" class="btn btn-primary btn-md text-white fw-semibold">
+                        <i class="fas fa-plus me-2"></i>Tambah
+                    </a>
+                    <a href="{{ route('dosen.izin.index') }}" class="btn btn-warning btn-md text-white fw-semibold">
+                        <i class="fas fa-check-circle me-2"></i>Validasi
+                    </a>
+                    <a href="{{ route('dosen.qr-code') }}" class="btn btn-success btn-md text-white fw-semibold">
+                        <i class="fas fa-qrcode me-2"></i>QR Code
+                    </a>
                 </div>
             </div>
         </div>
@@ -64,8 +70,12 @@
                                     <small class="text-muted">{{ ucfirst($m->hari) }} @if($m->jam) | {{ $m->jam }} @endif</small>
                                 </div>
                                 <div class="d-flex gap-1">
-                                    <a href="{{ route('presences.index', ['matkul_id' => $m->id]) }}" class="btn btn-sm btn-outline-primary">📊</a>
-                                    <a href="{{ route('dosen.qr-code', ['matkul_id' => $m->id]) }}" class="btn btn-sm btn-success">📱</a>
+                                    <a href="{{ route('presences.index', ['matkul_id' => $m->id]) }}" class="btn btn-sm btn-outline-primary" title="Lihat Kehadiran">
+                                        <i class="fas fa-chart-bar"></i>
+                                    </a>
+                                    <a href="{{ route('dosen.qr-code', ['matkul_id' => $m->id]) }}" class="btn btn-sm btn-success" title="Generate QR Code">
+                                        <i class="fas fa-qrcode"></i>
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -105,12 +115,21 @@
                                     <td class="fw-semibold small">{{ $attendanceStats[$matkul->id] ?? 0 }}%</td>
                                     <td>
                                         <div class="d-flex gap-1">
-                                            <a href="{{ route('presences.index', ['matkul_id' => $matkul->id]) }}" class="btn btn-sm btn-outline-primary btn-xs">📊</a>
-                                            <a href="{{ route('dosen.matkuls.edit', $matkul->id) }}" class="btn btn-sm btn-warning btn-xs">✏️</a>
+                                            <a href="{{ route('presences.index', ['matkul_id' => $matkul->id]) }}" class="btn btn-sm btn-outline-primary btn-xs" title="Lihat Kehadiran">
+                                                <i class="fas fa-chart-bar"></i>
+                                            </a>
+                                            <a href="{{ route('dosen.qr-code', ['matkul_id' => $matkul->id]) }}" class="btn btn-sm btn-success btn-xs" title="Generate QR Code">
+                                                <i class="fas fa-qrcode"></i>
+                                            </a>
+                                            <a href="{{ route('dosen.matkuls.edit', $matkul->id) }}" class="btn btn-sm btn-warning btn-xs" title="Edit">
+                                                <i class="fas fa-pencil-alt"></i>
+                                            </a>
                                             <form action="{{ route('dosen.matkuls.destroy', $matkul->id) }}" method="POST" class="d-inline">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="btn btn-sm btn-danger btn-xs" onclick="return confirm('Hapus mata kuliah ini?')">🗑️</button>
+                                                <button type="submit" class="btn btn-sm btn-danger btn-xs" title="Hapus" onclick="return confirm('Hapus mata kuliah ini?')">
+                                                    <i class="fas fa-trash-alt"></i>
+                                                </button>
                                             </form>
                                         </div>
                                     </td>

@@ -89,15 +89,15 @@ class AnalyticsController extends Controller
 
     private function calculateAttendanceStats($matkuls)
     {
-        $totalPresences = 0;
-        $totalHadir = 0;
-
-        foreach ($matkuls as $matkul) {
-            $presences = $matkul->presences;
-            $totalPresences += $presences->count();
-            $totalHadir += $presences->where('status', 'hadir')->count();
-        }
-
+        $matkulIds = $matkuls->pluck('id');
+        
+        // Gunakan aggregate query instead of looping
+        $stats = Presence::whereIn('matkul_id', $matkulIds)
+            ->selectRaw('COUNT(*) as total, SUM(CASE WHEN status = "hadir" THEN 1 ELSE 0 END) as total_hadir')
+            ->first();
+        
+        $totalPresences = $stats->total ?? 0;
+        $totalHadir = $stats->total_hadir ?? 0;
         $attendanceRate = $totalPresences > 0 ? round(($totalHadir / $totalPresences) * 100, 2) : 0;
 
         return [
@@ -139,28 +139,33 @@ class AnalyticsController extends Controller
 
     private function getTopPerformingCourses($matkuls)
     {
-        $courses = [];
+        $matkulIds = $matkuls->pluck('id');
+        
+        // Use single query with aggregation
+        $courses = Matkul::whereIn('id', $matkulIds)
+            ->with([
+                'presences' => fn($q) => $q->selectRaw('matkul_id, COUNT(*) as total, SUM(CASE WHEN status = "hadir" THEN 1 ELSE 0 END) as hadir_count')->groupBy('matkul_id'),
+                'enrollments' => fn($q) => $q->where('status', 'approved')
+            ])
+            ->get()
+            ->map(function($matkul) {
+                $total = $matkul->presences->sum('total') ?? 0;
+                $hadir = $matkul->presences->sum('hadir_count') ?? 0;
+                $rate = $total > 0 ? round(($hadir / $total) * 100, 2) : 0;
+                
+                return [
+                    'name' => $matkul->nama,
+                    'attendance_rate' => $rate,
+                    'total_students' => $matkul->enrollments->count(),
+                    'total_presences' => $total
+                ];
+            })
+            ->sortByDesc('attendance_rate')
+            ->take(5)
+            ->values()
+            ->all();
 
-        foreach ($matkuls as $matkul) {
-            $presences = $matkul->presences;
-            $hadir = $presences->where('status', 'hadir')->count();
-            $total = $presences->count();
-            $rate = $total > 0 ? round(($hadir / $total) * 100, 2) : 0;
-
-            $courses[] = [
-                'name' => $matkul->nama,
-                'attendance_rate' => $rate,
-                'total_students' => $matkul->enrollments->where('status', 'approved')->count(),
-                'total_presences' => $total
-            ];
-        }
-
-        // Sort by attendance rate descending
-        usort($courses, function($a, $b) {
-            return $b['attendance_rate'] <=> $a['attendance_rate'];
-        });
-
-        return array_slice($courses, 0, 5);
+        return $courses;
     }
 
     private function getPerformanceDistribution($matkuls)
@@ -173,21 +178,17 @@ class AnalyticsController extends Controller
         ];
 
         $matkulIds = $matkuls->pluck('id');
-        $mahasiswaIds = Enrollment::whereIn('matkul_id', $matkulIds)
-            ->where('status', 'approved')
-            ->pluck('mahasiswa_id')
-            ->unique();
+        
+        // Get all mahasiswa with their presences in one query
+        $mahasiswaStats = DB::table('presences')
+            ->whereIn('matkul_id', $matkulIds)
+            ->selectRaw('mahasiswa_id, COUNT(*) as total, SUM(CASE WHEN status = "hadir" THEN 1 ELSE 0 END) as hadir_count')
+            ->groupBy('mahasiswa_id')
+            ->get();
 
-        foreach ($mahasiswaIds as $mahasiswaId) {
-            $presences = Presence::whereIn('matkul_id', $matkulIds)
-                ->where('mahasiswa_id', $mahasiswaId)
-                ->get();
-
-            $hadir = $presences->where('status', 'hadir')->count();
-            $total = $presences->count();
-
-            if ($total > 0) {
-                $rate = ($hadir / $total) * 100;
+        foreach ($mahasiswaStats as $stat) {
+            if ($stat->total > 0) {
+                $rate = ($stat->hadir_count / $stat->total) * 100;
 
                 if ($rate >= 90) {
                     $distribution['excellent']++;
@@ -226,47 +227,55 @@ class AnalyticsController extends Controller
 
     private function calculatePersonalStats($mahasiswa, $matkuls)
     {
-        $totalPresences = 0;
-        $totalHadir = 0;
-        $totalIzin = 0;
-        $totalSakit = 0;
-        $totalAlpha = 0;
+        $matkulIds = $matkuls->pluck('id');
+        
+        // Single query instead of looping
+        $stats = Presence::whereIn('matkul_id', $matkulIds)
+            ->where('mahasiswa_id', $mahasiswa->id)
+            ->selectRaw('
+                COUNT(*) as total_presences,
+                SUM(CASE WHEN status = "hadir" THEN 1 ELSE 0 END) as total_hadir,
+                SUM(CASE WHEN status = "izin" THEN 1 ELSE 0 END) as total_izin,
+                SUM(CASE WHEN status = "sakit" THEN 1 ELSE 0 END) as total_sakit,
+                SUM(CASE WHEN status = "alpha" THEN 1 ELSE 0 END) as total_alpha
+            ')
+            ->first();
 
-        foreach ($matkuls as $matkul) {
-            $presences = Presence::where('matkul_id', $matkul->id)
-                ->where('mahasiswa_id', $mahasiswa->id)
-                ->get();
-
-            $totalPresences += $presences->count();
-            $totalHadir += $presences->where('status', 'hadir')->count();
-            $totalIzin += $presences->where('status', 'izin')->count();
-            $totalSakit += $presences->where('status', 'sakit')->count();
-            $totalAlpha += $presences->where('status', 'alpha')->count();
-        }
-
+        $totalPresences = $stats->total_presences ?? 0;
+        $totalHadir = $stats->total_hadir ?? 0;
         $attendanceRate = $totalPresences > 0 ? round(($totalHadir / $totalPresences) * 100, 2) : 0;
 
         return [
             'total_presences' => $totalPresences,
             'hadir' => $totalHadir,
-            'izin' => $totalIzin,
-            'sakit' => $totalSakit,
-            'alpha' => $totalAlpha,
+            'izin' => $stats->total_izin ?? 0,
+            'sakit' => $stats->total_sakit ?? 0,
+            'alpha' => $stats->total_alpha ?? 0,
             'attendance_rate' => $attendanceRate
         ];
     }
 
     private function getCoursePerformance($mahasiswa, $matkuls)
     {
+        $matkulIds = $matkuls->pluck('id');
+        
+        // Single query to get all stats at once
+        $stats = Presence::whereIn('matkul_id', $matkulIds)
+            ->where('mahasiswa_id', $mahasiswa->id)
+            ->selectRaw('
+                matkul_id,
+                COUNT(*) as total,
+                SUM(CASE WHEN status = "hadir" THEN 1 ELSE 0 END) as hadir
+            ')
+            ->groupBy('matkul_id')
+            ->get()
+            ->keyBy('matkul_id');
+        
         $performance = [];
-
         foreach ($matkuls as $matkul) {
-            $presences = Presence::where('matkul_id', $matkul->id)
-                ->where('mahasiswa_id', $mahasiswa->id)
-                ->get();
-
-            $hadir = $presences->where('status', 'hadir')->count();
-            $total = $presences->count();
+            $stat = $stats->get($matkul->id);
+            $total = $stat->total ?? 0;
+            $hadir = $stat->hadir ?? 0;
             $rate = $total > 0 ? round(($hadir / $total) * 100, 2) : 0;
 
             $performance[] = [
@@ -311,23 +320,42 @@ class AnalyticsController extends Controller
 
     private function getClassComparison($mahasiswa, $matkuls)
     {
+        $matkulIds = $matkuls->pluck('id');
+        
+        // Get all stats in one query
+        $allStats = Presence::whereIn('matkul_id', $matkulIds)
+            ->selectRaw('
+                matkul_id,
+                COUNT(*) as total,
+                SUM(CASE WHEN status = "hadir" THEN 1 ELSE 0 END) as hadir
+            ')
+            ->groupBy('matkul_id')
+            ->get()
+            ->keyBy('matkul_id');
+        
+        $studentStats = Presence::whereIn('matkul_id', $matkulIds)
+            ->where('mahasiswa_id', $mahasiswa->id)
+            ->selectRaw('
+                matkul_id,
+                COUNT(*) as total,
+                SUM(CASE WHEN status = "hadir" THEN 1 ELSE 0 END) as hadir
+            ')
+            ->groupBy('matkul_id')
+            ->get()
+            ->keyBy('matkul_id');
+
         $comparison = [];
-
         foreach ($matkuls as $matkul) {
-            // Student performance
-            $studentPresences = Presence::where('matkul_id', $matkul->id)
-                ->where('mahasiswa_id', $mahasiswa->id)
-                ->get();
-
-            $studentHadir = $studentPresences->where('status', 'hadir')->count();
-            $studentTotal = $studentPresences->count();
-            $studentRate = $studentTotal > 0 ? ($studentHadir / $studentTotal) * 100 : 0;
-
-            // Class average
-            $allPresences = Presence::where('matkul_id', $matkul->id)->get();
-            $classHadir = $allPresences->where('status', 'hadir')->count();
-            $classTotal = $allPresences->count();
+            $allStat = $allStats->get($matkul->id);
+            $studentStat = $studentStats->get($matkul->id);
+            
+            $classTotal = $allStat->total ?? 0;
+            $classHadir = $allStat->hadir ?? 0;
             $classRate = $classTotal > 0 ? ($classHadir / $classTotal) * 100 : 0;
+            
+            $studentTotal = $studentStat->total ?? 0;
+            $studentHadir = $studentStat->hadir ?? 0;
+            $studentRate = $studentTotal > 0 ? ($studentHadir / $studentTotal) * 100 : 0;
 
             $comparison[] = [
                 'course_name' => $matkul->nama,

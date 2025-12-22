@@ -7,7 +7,7 @@
     <div class="row">
         <div class="col-12">
             <div class="card shadow-lg border-0">
-                <div class="card-header bg-gradient-primary text-white">
+                <div class="card-header" style="background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%); color: white;">
                     <h4 class="card-title mb-0">
                         <i class="fas fa-chart-line me-2"></i>Laporan Presensi
                     </h4>
@@ -49,7 +49,7 @@
 <div class="modal fade" id="reportModal" tabindex="-1">
     <div class="modal-dialog">
         <div class="modal-content">
-            <div class="modal-header bg-gradient-primary text-white">
+            <div class="modal-header" style="background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%); color: white;">
                 <h5 class="modal-title">Generate Report</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>

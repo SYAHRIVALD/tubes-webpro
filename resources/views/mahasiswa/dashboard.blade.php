@@ -15,9 +15,13 @@
                     </h1>
                     <p class="mb-0 text-muted small">Selamat datang, {{ $mahasiswa->user->name }}</p>
                 </div>
-                <div class="d-flex flex-column flex-sm-row gap-1 w-100 w-sm-auto">
-                    <a href="{{ route('mahasiswa.izin.create') }}" class="btn btn-primary btn-sm">Ajukan</a>
-                    <a href="{{ route('mahasiswa.scan.index') }}" class="btn btn-success btn-sm">Scan QR</a>
+                <div class="d-flex flex-column flex-sm-row gap-2 w-100 w-sm-auto">
+                    <a href="{{ route('mahasiswa.izin.create') }}" class="btn btn-primary btn-md text-white fw-semibold">
+                        <i class="fas fa-paper-plane me-2"></i>Ajukan
+                    </a>
+                    <a href="{{ route('mahasiswa.scan.index') }}" class="btn btn-success btn-md text-white fw-semibold">
+                        <i class="fas fa-qrcode me-2"></i>Scan QR
+                    </a>
                 </div>
             </div>
         </div>

@@ -22,7 +22,7 @@
                 </select>
             </div>
             <div class="col-md-2">
-                <a href="{{ route('dosen.izin.index') }}" class="btn btn-secondary w-100">Reset</a>
+                <a href="{{ route('dosen.izin.index') }}" class="btn btn-secondary text-white w-100">Reset</a>
             </div>
         </form>
     </div>

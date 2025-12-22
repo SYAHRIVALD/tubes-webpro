@@ -48,7 +48,7 @@
     <div class="row mb-4">
         <div class="col-md-6 mb-4">
             <div class="card shadow-lg border-0">
-                <div class="card-header bg-gradient-primary text-white">
+                <div class="card-header" style="background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%); color: white;">
                     <h5 class="card-title mb-0">
                         <i class="fas fa-chart-pie me-2"></i>Persentase Kehadiran
                     </h5>
@@ -67,7 +67,7 @@
 
         <div class="col-md-6 mb-4">
             <div class="card shadow-lg border-0">
-                <div class="card-header bg-gradient-success text-white">
+                <div class="card-header" style="background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%); color: white;">
                     <h5 class="card-title mb-0">
                         <i class="fas fa-chart-line me-2"></i>Trend Kehadiran
                     </h5>
