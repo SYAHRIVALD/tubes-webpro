@@ -57,7 +57,7 @@
                         <td>{{ $izin->alasan ?? '-' }}</td>
                         <td>
                             @if($izin->bukti_file)
-                                <a href="{{ asset('storage/' . $izin->bukti_file) }}" target="_blank" class="btn btn-sm btn-outline-primary" style="border-radius:8px;">
+                                <a href="{{ route('dosen.izin.bukti', $izin->id) }}" target="_blank" class="btn btn-sm btn-outline-primary" style="border-radius:8px;">
                                     📄 Lihat Bukti
                                 </a>
                             @else

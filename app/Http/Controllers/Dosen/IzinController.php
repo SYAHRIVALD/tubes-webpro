@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Izin;
 use App\Models\Matkul;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class IzinController extends Controller
 {
@@ -83,5 +84,32 @@ class IzinController extends Controller
         $presence->save();
 
         return redirect()->back()->with('success', 'Izin berhasil ditolak dan presensi diperbarui');
+    }
+
+    public function showBukti($id)
+    {
+        $user = auth()->user();
+        $izin = Izin::with('matkul')->findOrFail($id);
+        
+        // Pastikan dosen punya akses ke izin ini
+        if ($izin->matkul->dosen_id != $user->id) {
+            abort(403, 'Anda tidak memiliki akses untuk melihat bukti ini');
+        }
+        
+        if (!$izin->bukti_file) {
+            abort(404, 'File bukti tidak ditemukan');
+        }
+        
+        // Cek apakah file ada
+        if (!Storage::disk('public')->exists($izin->bukti_file)) {
+            abort(404, 'File bukti tidak ditemukan di storage');
+        }
+        
+        $path = Storage::disk('public')->path($izin->bukti_file);
+        $mimeType = Storage::disk('public')->mimeType($izin->bukti_file);
+        
+        return response()->file($path, [
+            'Content-Type' => $mimeType,
+        ]);
     }
 }

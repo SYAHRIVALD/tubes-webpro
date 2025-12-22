@@ -64,6 +64,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/izin', [DosenIzinController::class, 'index'])->name('izin.index');
         Route::post('/izin/{id}/approve', [DosenIzinController::class, 'approve'])->name('izin.approve');
         Route::post('/izin/{id}/reject', [DosenIzinController::class, 'reject'])->name('izin.reject');
+        Route::get('/izin/{id}/bukti', [DosenIzinController::class, 'showBukti'])->name('izin.bukti');
 
         // Enrollment requests
         Route::get('/enrollments', [DosenDashboardController::class, 'enrollmentRequests'])->name('enrollments.index');
