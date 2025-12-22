@@ -83,7 +83,7 @@
     <div class="row mb-4">
         <div class="col-12">
             <div class="card shadow-lg border-0">
-                <div class="card-header bg-gradient-info text-white">
+            <div class="card-header" style="background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%); color: white;">
                     <h5 class="card-title mb-0">
                         <i class="fas fa-graduation-cap me-2"></i>Performa per Mata Kuliah
                     </h5>
@@ -156,7 +156,7 @@
     <div class="row">
         <div class="col-12">
             <div class="card shadow-lg border-0">
-                <div class="card-header bg-gradient-warning text-white">
+            <div class="card-header" style="background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%); color: white;">
                     <h5 class="card-title mb-0">
                         <i class="fas fa-balance-scale me-2"></i>Perbandingan dengan Kelas
                     </h5>
