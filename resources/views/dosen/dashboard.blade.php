@@ -3,48 +3,242 @@
 @section('title', 'Dashboard Dosen')
 
 @section('content')
+<style>
+    /* Mobile Dashboard Styles */
+    .dashboard-header {
+        margin-bottom: 16px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 1.25rem;
+    }
+
+    .dashboard-welcome {
+        font-size: 0.85rem;
+    }
+
+    .action-buttons-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: nowrap;
+        width: 100%;
+    }
+
+    .action-buttons-row .btn {
+        flex: 1;
+        padding: 12px 16px;
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+
+    /* Stats Grid - Force 2 columns */
+    .stats-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 12px !important;
+        margin-bottom: 20px;
+    }
+
+    .stat-card-mobile {
+        border-radius: 14px !important;
+        overflow: hidden;
+        height: 100%;
+    }
+
+    .stat-card-mobile .card-body {
+        padding: 20px 16px;
+    }
+
+    .stat-icon {
+        font-size: 1.75rem;
+        margin-bottom: 8px;
+    }
+
+    .stat-value {
+        font-size: 1.75rem;
+        font-weight: 700;
+        margin-bottom: 4px;
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+        opacity: 0.9;
+    }
+
+    .course-item {
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 14px;
+        margin-bottom: 10px;
+        border: 1px solid #e2e8f0;
+    }
+
+    .course-item-title {
+        font-weight: 600;
+        color: #1d4ed8;
+        font-size: 0.95rem;
+        margin-bottom: 4px;
+    }
+
+    .course-item-meta {
+        font-size: 0.8rem;
+        color: #64748b;
+    }
+
+    .course-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .course-actions .btn {
+        padding: 10px 12px;
+        font-size: 0.8rem;
+        text-align: center;
+    }
+
+    .course-actions .btn-icon-only {
+        grid-column: auto;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+        .dashboard-header h1 {
+            font-size: 1.1rem;
+        }
+
+        .action-buttons-row {
+            margin-top: 12px;
+        }
+
+        .action-buttons-row .btn {
+            padding: 10px 12px;
+            font-size: 0.75rem;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+        }
+
+        .stat-card-mobile .card-body {
+            padding: 16px 12px;
+        }
+
+        /* Hide table on mobile, show cards */
+        .table-responsive-mobile {
+            display: none !important;
+        }
+
+        .card-view-mobile {
+            display: block !important;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .dashboard-header h1 {
+            font-size: 1rem;
+        }
+
+        .action-buttons-row .btn {
+            font-size: 0.7rem;
+            padding: 10px 8px;
+        }
+
+        .stats-grid {
+            gap: 10px !important;
+        }
+
+        .stat-icon {
+            font-size: 1.5rem;
+        }
+
+        .stat-value {
+            font-size: 1.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+        }
+
+        .stat-card-mobile .card-body {
+            padding: 14px 10px;
+        }
+
+        .course-item {
+            padding: 12px;
+        }
+
+        .course-item-title {
+            font-size: 0.9rem;
+        }
+
+        .course-actions {
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 6px;
+        }
+
+        .course-actions .btn {
+            padding: 8px 6px;
+            font-size: 0.7rem;
+        }
+
+        .course-actions .btn span {
+            display: none;
+        }
+    }
+
+    @media (min-width: 769px) {
+        .card-view-mobile {
+            display: none !important;
+        }
+
+        .table-responsive-mobile {
+            display: block !important;
+        }
+    }
+</style>
+
 <div class="container-fluid page-enter">
     <!-- Header Section -->
     <div class="row mb-3">
         <div class="col-12">
-            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center">
-                <div class="mb-3 mb-sm-0">
-                    <h1 class="h3 mb-1 dashboard-heading">
-                        <img src="{{ asset('images/logo-dosen.svg') }}" alt="Ikon Dosen" class="dashboard-logo-img">
-                        <span>Dashboard Dosen</span>
-                    </h1>
-                    <p class="mb-0 text-muted small">Selamat datang, {{ auth()->user()->name }}</p>
-                </div>
-                <div class="d-flex flex-column flex-sm-row gap-2 w-100 w-sm-auto">
-                    <a href="{{ route('dosen.matkuls.create') }}" class="btn btn-primary btn-md text-white fw-semibold">
-                        <i class="fas fa-plus me-2"></i>Tambah
-                    </a>
-                    <a href="{{ route('dosen.izin.index') }}" class="btn btn-warning btn-md text-white fw-semibold">
-                        <i class="fas fa-check-circle me-2"></i>Validasi
-                    </a>
+            <div class="dashboard-header">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center">
+                    <div class="mb-3 mb-md-0">
+                        <h1 class="h3 mb-1 dashboard-heading">
+                            <img src="{{ asset('images/logo-dosen.svg') }}" alt="Ikon Dosen" class="dashboard-logo-img">
+                            <span>Dashboard Dosen</span>
+                        </h1>
+                        <p class="mb-0 text-muted dashboard-welcome">Selamat datang, {{ auth()->user()->name }}</p>
+                    </div>
+                    <div class="action-buttons-row">
+                        <a href="{{ route('dosen.matkuls.create') }}" class="btn btn-primary text-white fw-semibold">
+                            <i class="fas fa-plus me-1"></i>Tambah Matkul
+                        </a>
+                        <a href="{{ route('dosen.izin.index') }}" class="btn btn-warning text-white fw-semibold">
+                            <i class="fas fa-check-circle me-1"></i>Validasi Izin
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Quick Stats -->
-    <div class="row mb-4">
-        <div class="col-12 col-md-6 mb-3">
-            <div class="card text-white border-0" style="background: linear-gradient(135deg, var(--primary), var(--primary-dark));border-radius:15px;">
-                <div class="card-body text-center py-4">
-                    <div class="mb-2" style="font-size:2rem;">📚</div>
-                    <h3 class="mb-1">{{ $matkuls->count() }}</h3>
-                    <p class="mb-0 opacity-75">Total Mata Kuliah</p>
-                </div>
+    <div class="stats-grid">
+        <div class="card stat-card-mobile text-white border-0" style="background: linear-gradient(135deg, var(--primary), var(--primary-dark));">
+            <div class="card-body text-center">
+                <div class="stat-icon">📚</div>
+                <div class="stat-value">{{ $matkuls->count() }}</div>
+                <div class="stat-label">Total Mata Kuliah</div>
             </div>
         </div>
-        <div class="col-12 col-md-6 mb-3">
-            <div class="card text-white border-0" style="background: linear-gradient(135deg, var(--success), #059669);border-radius:15px;">
-                <div class="card-body text-center py-4">
-                    <div class="mb-2" style="font-size:2rem;">👥</div>
-                    <h3 class="mb-1">{{ $totalMahasiswa }}</h3>
-                    <p class="mb-0 opacity-75">Total Mahasiswa</p>
-                </div>
+        <div class="card stat-card-mobile text-white border-0" style="background: linear-gradient(135deg, var(--success), #059669);">
+            <div class="card-body text-center">
+                <div class="stat-icon">👥</div>
+                <div class="stat-value">{{ $totalMahasiswa }}</div>
+                <div class="stat-label">Total Mahasiswa</div>
             </div>
         </div>
     </div>
@@ -84,7 +278,7 @@
     </div>
     @endif
 
-    <!-- Courses Table -->
+    <!-- Courses Table (Desktop) -->
     <div class="row">
         <div class="col-12">
             <div class="card border-0" style="border-radius:12px;">
@@ -92,14 +286,15 @@
                     <h6 class="mb-0 text-primary">📚 Mata Kuliah</h6>
                 </div>
                 <div class="card-body p-3">
-                    <div class="table-responsive">
+                    <!-- Desktop Table View -->
+                    <div class="table-responsive table-responsive-mobile">
                         <table class="table table-hover table-sm">
                             <thead class="table-light">
                                 <tr>
                                     <th class="small">📚 Kode</th>
                                     <th class="small">📖 Nama</th>
-                                    <th class="small">👥 Mahasiswa</th>
-                                    <th class="small">📊 Kehadiran</th>
+                                    <th class="small">👥 Mhs</th>
+                                    <th class="small">📊 %</th>
                                     <th class="small">⚙️ Aksi</th>
                                 </tr>
                             </thead>
@@ -107,11 +302,11 @@
                                 @forelse($matkuls as $matkul)
                                 <tr>
                                     <td class="fw-semibold small">{{ $matkul->kode }}</td>
-                                    <td class="small">{{ $matkul->nama }}</td>
+                                    <td class="small text-truncate-mobile">{{ $matkul->nama }}</td>
                                     <td class="small">{{ $mahasiswaCounts[$matkul->id] ?? 0 }}</td>
                                     <td class="fw-semibold small">{{ $attendanceStats[$matkul->id] ?? 0 }}%</td>
                                     <td>
-                                        <div class="d-flex gap-1">
+                                        <div class="d-flex gap-1 flex-wrap">
                                             <a href="{{ route('presences.index', ['matkul_id' => $matkul->id]) }}" class="btn btn-sm btn-outline-primary btn-xs" title="Lihat Kehadiran">
                                                 <i class="fas fa-chart-bar"></i>
                                             </a>
@@ -142,6 +337,43 @@
                                 @endforelse
                             </tbody>
                         </table>
+                    </div>
+
+                    <!-- Mobile Card View -->
+                    <div class="card-view-mobile">
+                        @forelse($matkuls as $matkul)
+                        <div class="course-item">
+                            <div class="course-item-title">{{ $matkul->kode }} - {{ $matkul->nama }}</div>
+                            <div class="course-item-meta">
+                                <span><i class="fas fa-users me-1"></i>{{ $mahasiswaCounts[$matkul->id] ?? 0 }} Mahasiswa</span>
+                                <span class="ms-2"><i class="fas fa-chart-pie me-1"></i>{{ $attendanceStats[$matkul->id] ?? 0 }}%</span>
+                            </div>
+                            <div class="course-actions">
+                                <a href="{{ route('dosen.qr-code', ['matkul_id' => $matkul->id]) }}" class="btn btn-sm btn-success">
+                                    <i class="fas fa-qrcode"></i><span class="ms-1">QR</span>
+                                </a>
+                                <a href="{{ route('presences.index', ['matkul_id' => $matkul->id]) }}" class="btn btn-sm btn-outline-primary">
+                                    <i class="fas fa-list"></i><span class="ms-1">Presensi</span>
+                                </a>
+                                <a href="{{ route('dosen.matkuls.edit', $matkul->id) }}" class="btn btn-sm btn-warning btn-icon-only">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <form action="{{ route('dosen.matkuls.destroy', $matkul->id) }}" method="POST" style="display:contents;">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-danger btn-icon-only" onclick="return confirm('Hapus mata kuliah ini?')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                        @empty
+                        <div class="text-center py-4">
+                            <div style="font-size:2rem;margin-bottom:0.5rem;">📚</div>
+                            <p class="text-muted mb-0">Tidak ada mata kuliah</p>
+                            <small class="text-muted">Silakan tambah mata kuliah baru</small>
+                        </div>
+                        @endforelse
                     </div>
                 </div>
             </div>

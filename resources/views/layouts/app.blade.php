@@ -2,9 +2,10 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>@yield('title', 'Aplikasi Presensi')</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/css/university.css'])
 
     <style>
@@ -24,13 +25,15 @@
         * {
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
+            box-sizing: border-box;
         }
 
         body {
             background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #7dd3fc 100%) !important;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             min-height: 100vh;
             text-rendering: optimizeLegibility;
+            overflow-x: hidden;
         }
 
         /* GPU acceleration for animated elements */
@@ -151,9 +154,10 @@
             margin-bottom: 8px;
         }
 
+        /* ===== HEADER - DESKTOP ===== */
         .header {
-            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); /* Dark blue gradient */
-            padding: 16px 0; /* Premium height */
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            padding: 12px 0;
             border-bottom: 1px solid #1e40af;
             position: fixed;
             top: 0;
@@ -167,86 +171,89 @@
             padding: 0 20px;
         }
 
-        .header .d-flex {
-            width: 100%;
-            display: flex !important;
-            flex-direction: row !important;
-            flex-wrap: nowrap !important;
-            justify-content: space-between !important;
-            align-items: center !important;
-        }
-
-        .logo-section {
+        .header-inner {
             display: flex;
             align-items: center;
-            flex-shrink: 0;
+            justify-content: space-between;
+            width: 100%;
         }
 
         .logo {
-            font-size: 20px;
-            font-weight: 600;
-            color: #ffffff; /* White text */
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
             margin: 0;
             white-space: nowrap;
-            text-transform: uppercase; /* Capital letters */
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
-        /* Navigation Menu */
-        .nav {
-            display: flex !important;
-            flex-direction: row !important;
-            align-items: center !important;
-            flex-wrap: nowrap !important;
-            flex-shrink: 0;
-        }
-
-        /* Navigation Links */
-        .nav-links {
-            display: flex !important;
-            flex-direction: row !important;
-            align-items: center !important;
-            flex-wrap: nowrap !important;
-            margin: 0 6px;
-            gap: 1px; /* Very close spacing */
+        /* Desktop Navigation */
+        .nav-desktop {
+            display: flex;
+            align-items: center;
+            gap: 4px;
         }
 
         .nav-link {
             color: #ffffff !important;
             text-decoration: none;
-            padding: 8px 8px;
-            border-radius: 6px;
-            transition: background-color 0.1s ease-out;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: background-color 0.15s ease-out;
             font-weight: 500;
-            font-size: 0.9rem;
+            font-size: 0.875rem;
             white-space: nowrap;
-            flex-shrink: 0;
         }
 
         .nav-link:hover {
-            background: rgba(255, 255, 255, 0.1); /* Lighter background on hover */
+            background: rgba(255, 255, 255, 0.15);
             color: #ffffff !important;
-            text-decoration: underline; /* Thin underline */
         }
 
         .nav-link.active {
-            background: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.25);
             color: #ffffff !important;
         }
 
-        /* Navigation Actions */
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 2px; /* Very close spacing */
-            flex-shrink: 0;
+        /* Notification Button */
+        .nav-notification-btn {
+            color: #ffffff !important;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: background-color 0.1s ease-out;
+            position: relative;
+            border: none;
+            background: transparent;
         }
 
-        /* Notification Menu */
+        .nav-notification-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff !important;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 2px;
+            right: 4px;
+            background: #ef4444;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #1e40af;
+        }
+
         .notification-menu {
             min-width: 300px;
             border: 1px solid #1e40af;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            border-radius: 12px;
             background: #ffffff;
         }
 
@@ -255,6 +262,7 @@
             color: #ffffff;
             border-bottom: 1px solid #3b82f6;
             font-weight: 600;
+            border-radius: 12px 12px 0 0;
         }
 
         .notification-menu .dropdown-item {
@@ -267,116 +275,262 @@
             background: #f0f9ff;
         }
 
-        /* Notification Button */
-        .nav-notification-btn {
-            color: #ffffff !important;
-            padding: 8px 12px;
-            border-radius: 6px;
-            transition: background-color 0.1s ease-out;
-            position: relative;
-            border: none;
-            background: transparent;
-        }
-
-        .nav-notification-btn:hover {
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
             background: rgba(255, 255, 255, 0.1);
-            color: #ffffff !important;
+            border: none;
+            color: #ffffff;
+            font-size: 1.25rem;
+            padding: 10px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
         }
 
-        .notification-badge {
-            position: absolute;
-            top: 4px;
-            right: 6px;
-            background: #f44336;
-            color: white;
-            border-radius: 50%;
-            width: 16px;
-            height: 16px;
-            font-size: 0.7rem;
-            font-weight: 600;
+        .mobile-menu-toggle:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* ===== MOBILE DRAWER ===== */
+        .mobile-drawer-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1060;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .mobile-drawer-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .mobile-drawer {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 280px;
+            max-width: 85vw;
+            height: 100vh;
+            background: linear-gradient(180deg, #1e40af 0%, #1e3a8a 100%);
+            z-index: 1070;
+            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.3);
+            overflow-y: auto;
+        }
+
+        .mobile-drawer.active {
+            right: 0;
+        }
+
+        .mobile-drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-drawer-close {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #fff;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .mobile-drawer-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .mobile-drawer-nav {
+            padding: 16px;
+        }
+
+        .mobile-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 12px;
+            margin-bottom: 6px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: background 0.15s ease;
+        }
+
+        .mobile-nav-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+
+        .mobile-nav-item.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .mobile-nav-item i {
+            width: 20px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .mobile-nav-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 16px 0;
+        }
+
+        .mobile-logout-btn {
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 1px solid #e3f2fd;
+            gap: 10px;
+            width: calc(100% - 32px);
+            margin: 16px;
+            padding: 14px;
+            background: rgba(239, 68, 68, 0.9);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background 0.15s ease;
         }
 
-        /* Logout Button */
-        .btn-outline-light {
-            color: #424242;
-            border: 1px solid #e1e5e9;
-            background: transparent;
-            border-radius: 6px;
-            padding: 6px 16px;
+        .mobile-logout-btn:hover {
+            background: #ef4444;
+        }
+
+        /* ===== BOTTOM NAVIGATION (Mobile Only) ===== */
+        .bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            padding: 8px 0;
+            padding-bottom: calc(8px + env(safe-area-inset-bottom));
+            z-index: 1040;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .bottom-nav-inner {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .bottom-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 16px;
+            color: #64748b;
+            text-decoration: none;
+            font-size: 0.7rem;
             font-weight: 500;
-            transition: background-color 0.1s ease-out, border-color 0.1s ease-out, color 0.1s ease-out;
+            border-radius: 12px;
+            transition: all 0.15s ease;
+            min-width: 60px;
         }
 
-        .btn-outline-light:hover {
-            background: #1976d2;
-            border-color: #1976d2;
-            color: white;
+        .bottom-nav-item i {
+            font-size: 1.2rem;
         }
 
-        /* Responsive Design */
+        .bottom-nav-item.active {
+            color: #1d4ed8;
+            background: rgba(29, 78, 216, 0.1);
+        }
+
+        .bottom-nav-item:hover {
+            color: #1d4ed8;
+        }
+
+        /* ===== RESPONSIVE BREAKPOINTS ===== */
         @media (max-width: 992px) {
-            .nav-links {
-                margin: 0 16px;
-                gap: 4px;
-            }
-
-            .nav-link {
-                padding: 6px 12px;
-                font-size: 0.85rem;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .header {
-                padding: 12px 0;
-            }
-
-            .logo {
-                font-size: 18px;
-            }
-
-            .nav-links {
-                margin: 0 12px;
+            .nav-desktop {
                 gap: 2px;
             }
 
             .nav-link {
-                padding: 6px 8px;
+                padding: 6px 10px;
                 font-size: 0.8rem;
             }
         }
 
-        @media (max-width: 576px) {
-            .header .container-fluid {
-                padding: 0 15px;
+        @media (max-width: 768px) {
+            .nav-desktop {
+                display: none;
+            }
+
+            .mobile-menu-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .bottom-nav {
+                display: block;
+            }
+
+            .header {
+                padding: 10px 0;
             }
 
             .logo {
                 font-size: 16px;
             }
 
-            .nav-links {
-                display: none !important; /* Hide on mobile */
+            .card-premium {
+                padding: 16px;
+                border-radius: 12px;
             }
 
-            .nav-actions {
-                margin-left: auto;
+            main.container-fluid {
+                padding-left: 12px !important;
+                padding-right: 12px !important;
+                margin-bottom: 80px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header .container-fluid {
+                padding: 0 12px;
             }
 
-            /* Mobile menu button */
-            .mobile-menu-toggle {
-                display: block !important;
-                background: none;
-                border: none;
-                color: #ffffff;
-                font-size: 1.2rem;
-                padding: 8px;
-                border-radius: 6px;
-                margin-right: 12px;
+            .logo {
+                font-size: 14px;
+            }
+
+            .card-premium {
+                padding: 12px;
+            }
+
+            main.container-fluid {
+                padding-left: 8px !important;
+                padding-right: 8px !important;
+            }
+
+            .notification-menu {
+                min-width: 260px;
+                right: -50px !important;
             }
         }
 
@@ -441,6 +595,15 @@
         .stagger-children > *:nth-child(6) { animation-delay: 0.12s; }
         .stagger-children > *:nth-child(7) { animation-delay: 0.14s; }
         .stagger-children > *:nth-child(8) { animation-delay: 0.16s; }
+
+        /* Responsive utility classes */
+        .hide-mobile { display: block; }
+        .show-mobile { display: none; }
+
+        @media (max-width: 768px) {
+            .hide-mobile { display: none !important; }
+            .show-mobile { display: block !important; }
+        }
     </style>
 </head>
 
@@ -448,12 +611,11 @@
     <header class="header">
         <div class="container-fluid">
             @auth
-            <nav class="nav d-flex align-items-center justify-content-end">
-                <div class="nav-links d-flex align-items-center">
-                    <div class="logo">KITPEYUT UNIVERSITY</div>
+            <div class="header-inner">
+                <div class="logo">KITPEYUT UNIVERSITY</div>
 
-                   
-
+                <!-- Desktop Navigation -->
+                <nav class="nav-desktop">
                     <!-- Notifications -->
                     <div class="dropdown">
                         <button class="btn btn-link nav-notification-btn" type="button" id="notificationsDropdown" data-bs-toggle="dropdown" aria-expanded="false">
@@ -462,7 +624,7 @@
                             <span class="notification-badge">{{ auth()->user()->unreadNotifications->count() }}</span>
                             @endif
                         </button>
-                        <ul class="dropdown-menu notification-menu" aria-labelledby="notificationsDropdown">
+                        <ul class="dropdown-menu notification-menu dropdown-menu-end" aria-labelledby="notificationsDropdown">
                             <li><h6 class="dropdown-header">🔔 Notifikasi</h6></li>
                             @forelse(auth()->user()->unreadNotifications->take(5) as $notification)
                             <li>
@@ -502,18 +664,131 @@
                     <!-- Logout Button -->
                     <form method="POST" action="{{ route('logout') }}" class="d-inline">
                         @csrf
-                        <button type="submit" class="btn btn-light btn-sm">
+                        <button type="submit" class="btn btn-light btn-sm ms-2">
                             Logout
                         </button>
                     </form>
-                </div>
-            </nav>
+                </nav>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-toggle" onclick="toggleMobileDrawer()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
             @endauth
         </div>
     </header>
 
+    <!-- Mobile Drawer Overlay -->
+    @auth
+    <div class="mobile-drawer-overlay" id="drawerOverlay" onclick="closeMobileDrawer()"></div>
 
-    <main class="container-fluid page-enter px-4" style="margin-top:70px;">
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+        <div class="mobile-drawer-header">
+            <span class="logo" style="font-size: 14px;">KITPEYUT</span>
+            <button class="mobile-drawer-close" onclick="closeMobileDrawer()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <nav class="mobile-drawer-nav">
+            <!-- Notifications Link for Mobile -->
+            <a href="{{ route('notifications.index') }}" class="mobile-nav-item {{ request()->routeIs('notifications.*') ? 'active' : '' }}">
+                <i class="fas fa-bell"></i>
+                <span>Notifikasi</span>
+                @if(auth()->user()->unreadNotifications->count() > 0)
+                <span class="badge bg-danger ms-auto">{{ auth()->user()->unreadNotifications->count() }}</span>
+                @endif
+            </a>
+
+            <a href="{{ route('dashboard') }}" class="mobile-nav-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="{{ auth()->user()->isDosen() ? route('dosen.enrollments.index') : route('mahasiswa.enrollments.index') }}" class="mobile-nav-item {{ request()->routeIs('dosen.enrollments.*', 'mahasiswa.enrollments.*') ? 'active' : '' }}">
+                <i class="fas fa-user-plus"></i>
+                <span>Enrollment</span>
+            </a>
+
+            <a href="{{ auth()->user()->isDosen() ? route('dosen.reports.index') : route('mahasiswa.reports.student') }}" class="mobile-nav-item {{ request()->routeIs('dosen.reports.*', 'mahasiswa.reports.*') ? 'active' : '' }}">
+                <i class="fas fa-file-alt"></i>
+                <span>Laporan</span>
+            </a>
+
+            <a href="{{ route('analytics.index') }}" class="mobile-nav-item {{ request()->routeIs('analytics.*') ? 'active' : '' }}">
+                <i class="fas fa-chart-line"></i>
+                <span>Analytics</span>
+            </a>
+
+            <div class="mobile-nav-divider"></div>
+
+            <a href="{{ auth()->user()->isDosen() ? route('dosen.profile') : route('mahasiswa.profile') }}" class="mobile-nav-item {{ request()->routeIs('dosen.profile', 'mahasiswa.profile') ? 'active' : '' }}">
+                <i class="fas fa-user"></i>
+                <span>Profil</span>
+            </a>
+
+            @if(auth()->user()->isDosen())
+            <a href="{{ route('dosen.izin.index') }}" class="mobile-nav-item {{ request()->routeIs('dosen.izin.*') ? 'active' : '' }}">
+                <i class="fas fa-check-circle"></i>
+                <span>Validasi Izin</span>
+            </a>
+            @else
+            <a href="{{ route('mahasiswa.scan.index') }}" class="mobile-nav-item {{ request()->routeIs('mahasiswa.scan.*') ? 'active' : '' }}">
+                <i class="fas fa-qrcode"></i>
+                <span>Scan QR</span>
+            </a>
+            @endif
+        </nav>
+
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit" class="mobile-logout-btn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </button>
+        </form>
+    </div>
+
+    <!-- Bottom Navigation (Mobile) -->
+    <nav class="bottom-nav">
+        <div class="bottom-nav-inner">
+            <a href="{{ route('dashboard') }}" class="bottom-nav-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+
+            @if(auth()->user()->isDosen())
+            <a href="{{ route('dosen.enrollments.index') }}" class="bottom-nav-item {{ request()->routeIs('dosen.enrollments.*') ? 'active' : '' }}">
+                <i class="fas fa-users"></i>
+                <span>Enroll</span>
+            </a>
+            <a href="{{ route('dosen.izin.index') }}" class="bottom-nav-item {{ request()->routeIs('dosen.izin.*') ? 'active' : '' }}">
+                <i class="fas fa-check-circle"></i>
+                <span>Validasi</span>
+            </a>
+            @else
+            <a href="{{ route('mahasiswa.scan.index') }}" class="bottom-nav-item {{ request()->routeIs('mahasiswa.scan.*') ? 'active' : '' }}">
+                <i class="fas fa-qrcode"></i>
+                <span>Scan</span>
+            </a>
+            <a href="{{ route('mahasiswa.izin.create') }}" class="bottom-nav-item {{ request()->routeIs('mahasiswa.izin.*') ? 'active' : '' }}">
+                <i class="fas fa-paper-plane"></i>
+                <span>Izin</span>
+            </a>
+            @endif
+
+            <a href="{{ auth()->user()->isDosen() ? route('dosen.profile') : route('mahasiswa.profile') }}" class="bottom-nav-item {{ request()->routeIs('dosen.profile', 'mahasiswa.profile') ? 'active' : '' }}">
+                <i class="fas fa-user"></i>
+                <span>Profil</span>
+            </a>
+        </div>
+    </nav>
+    @endauth
+
+
+    <main class="container-fluid page-enter px-4" style="margin-top:60px;">
         @if(session('success'))
             <div class="alert alert-success alert-dismissible fade show shadow-sm animate-fadeInUp">
                 {{ session('success') }}
@@ -545,36 +820,36 @@
     </main>
 
     <script>
-        (function() {
-            const navLinks = document.querySelector('.nav-links');
-            const mobileToggle = document.querySelector('.mobile-menu-toggle');
-            let resizeTimer;
+        // Mobile Drawer Functions
+        function toggleMobileDrawer() {
+            const drawer = document.getElementById('mobileDrawer');
+            const overlay = document.getElementById('drawerOverlay');
+            drawer.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = drawer.classList.contains('active') ? 'hidden' : '';
+        }
 
-            function updateNav(isMobile) {
-                if (!navLinks) return;
-                if (isMobile) {
-                    navLinks.style.cssText = 'display:none';
-                    mobileToggle?.classList.remove('d-none');
-                } else {
-                    navLinks.style.cssText = 'display:flex';
-                    mobileToggle?.classList.add('d-none');
-                }
+        function closeMobileDrawer() {
+            const drawer = document.getElementById('mobileDrawer');
+            const overlay = document.getElementById('drawerOverlay');
+            drawer.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close drawer on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeMobileDrawer();
             }
+        });
 
-            window.toggleMobileMenu = function() {
-                if (!navLinks || window.innerWidth > 576) return;
-                const isOpen = navLinks.style.display === 'flex';
-                navLinks.style.cssText = isOpen ? 'display:none' : 
-                    'display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:#1e40af;padding:16px';
-            };
-
-            updateNav(window.innerWidth <= 576);
-
-            window.addEventListener('resize', function() {
-                clearTimeout(resizeTimer);
-                resizeTimer = setTimeout(() => updateNav(window.innerWidth <= 576), 100);
+        // Close drawer when clicking on nav item
+        document.querySelectorAll('.mobile-nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                setTimeout(closeMobileDrawer, 150);
             });
-        })();
+        });
     </script>
 </body>
 </html>
