@@ -103,69 +103,124 @@ class ReportController extends Controller
 
     private function generateExcelReport($matkul, $month, $attendanceData, $startDate, $endDate)
     {
-        $filename = "laporan-presensi-{$matkul->nama}-{$month}.csv";
+        $filename = "laporan-presensi-" . str_replace(' ', '-', $matkul->nama) . "-{$month}.xls";
         
         $callback = function () use ($matkul, $month, $attendanceData, $startDate, $endDate) {
-            $file = fopen('php://output', 'w');
+            // Generate HTML table that Excel can open
+            $html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">';
+            $html .= '<head>';
+            $html .= '<meta http-equiv="Content-Type" content="text/html; charset=utf-8">';
+            $html .= '<!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>Laporan Presensi</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->';
+            $html .= '<style>
+                body { font-family: Calibri, Arial, sans-serif; }
+                table { border-collapse: collapse; width: 100%; }
+                .title { font-size: 18px; font-weight: bold; color: #1E40AF; text-align: center; padding: 15px; }
+                .info { font-weight: bold; padding: 5px 10px; }
+                .header { 
+                    background-color: #1E40AF; 
+                    color: white; 
+                    font-weight: bold; 
+                    text-align: center; 
+                    padding: 10px;
+                    border: 1px solid #1E40AF;
+                }
+                .data { 
+                    border: 1px solid #CCCCCC; 
+                    padding: 8px; 
+                }
+                .data-center { 
+                    border: 1px solid #CCCCCC; 
+                    padding: 8px; 
+                    text-align: center; 
+                }
+                .percentage { 
+                    border: 1px solid #CCCCCC; 
+                    padding: 8px; 
+                    text-align: center; 
+                    background-color: #DCFCE7;
+                    font-weight: bold;
+                }
+                .summary-header {
+                    background-color: #E0F2FE;
+                    font-weight: bold;
+                    color: #1E40AF;
+                    padding: 8px;
+                }
+                .summary-data {
+                    background-color: #F0F9FF;
+                    padding: 8px;
+                }
+                .spacer { height: 20px; }
+            </style>';
+            $html .= '</head><body>';
             
-            // Set BOM untuk support UTF-8 di Excel
-            fprintf($file, chr(0xEF).chr(0xBB).chr(0xBF));
+            // Title
+            $html .= '<table>';
+            $html .= '<tr><td colspan="9" class="title">LAPORAN PRESENSI MAHASISWA</td></tr>';
+            $html .= '<tr><td colspan="9" class="spacer"></td></tr>';
+            
+            // Info
+            $html .= '<tr><td colspan="9" class="info">Mata Kuliah: ' . htmlspecialchars($matkul->nama) . '</td></tr>';
+            $html .= '<tr><td colspan="9" class="info">Dosen: ' . htmlspecialchars($matkul->dosen->name) . '</td></tr>';
+            $html .= '<tr><td colspan="9" class="info">Periode: ' . $startDate->format('d/m/Y') . ' - ' . $endDate->format('d/m/Y') . '</td></tr>';
+            $html .= '<tr><td colspan="9" class="info">Tanggal Export: ' . now()->format('d/m/Y H:i:s') . '</td></tr>';
+            $html .= '<tr><td colspan="9" class="spacer"></td></tr>';
             
             // Header
-            fputcsv($file, ['LAPORAN PRESENSI'], ';');
-            fputcsv($file, ["Mata Kuliah: {$matkul->nama}"], ';');
-            fputcsv($file, ["Dosen: {$matkul->dosen->name}"], ';');
-            fputcsv($file, ["Periode: {$startDate->format('d/m/Y')} - {$endDate->format('d/m/Y')}"], ';');
-            fputcsv($file, ["Tanggal Export: " . now()->format('d/m/Y H:i:s')], ';');
-            fputcsv($file, [], ';');
+            $html .= '<tr>';
+            $html .= '<td class="header">No</td>';
+            $html .= '<td class="header">NIM</td>';
+            $html .= '<td class="header">Nama Mahasiswa</td>';
+            $html .= '<td class="header">Hadir</td>';
+            $html .= '<td class="header">Izin</td>';
+            $html .= '<td class="header">Sakit</td>';
+            $html .= '<td class="header">Alpha</td>';
+            $html .= '<td class="header">Total</td>';
+            $html .= '<td class="header">Kehadiran (%)</td>';
+            $html .= '</tr>';
             
-            // Column headers
-            fputcsv($file, [
-                'No',
-                'NIM',
-                'Nama Mahasiswa',
-                'Hadir',
-                'Izin',
-                'Sakit',
-                'Alpha',
-                'Total',
-                'Persentase Kehadiran'
-            ], ';');
-            
-            // Data
+            // Data rows
             $no = 1;
             foreach ($attendanceData as $data) {
-                fputcsv($file, [
-                    $no++,
-                    $data['mahasiswa']->nim,
-                    $data['mahasiswa']->user->name,
-                    $data['stats']['hadir'],
-                    $data['stats']['izin'],
-                    $data['stats']['sakit'],
-                    $data['stats']['alpha'],
-                    $data['stats']['total'],
-                    $data['percentage'] . '%'
-                ], ';');
+                $html .= '<tr>';
+                $html .= '<td class="data-center">' . $no++ . '</td>';
+                $html .= '<td class="data">' . htmlspecialchars($data['mahasiswa']->nim) . '</td>';
+                $html .= '<td class="data">' . htmlspecialchars($data['mahasiswa']->user->name) . '</td>';
+                $html .= '<td class="data-center">' . $data['stats']['hadir'] . '</td>';
+                $html .= '<td class="data-center">' . $data['stats']['izin'] . '</td>';
+                $html .= '<td class="data-center">' . $data['stats']['sakit'] . '</td>';
+                $html .= '<td class="data-center">' . $data['stats']['alpha'] . '</td>';
+                $html .= '<td class="data-center">' . $data['stats']['total'] . '</td>';
+                $html .= '<td class="percentage">' . $data['percentage'] . '%</td>';
+                $html .= '</tr>';
             }
             
-            // Summary
-            fputcsv($file, [], ';');
-            $totalHadir = array_sum(array_column($attendanceData, 'stats', 'hadir'));
-            $totalRecords = array_reduce($attendanceData, function($carry, $item) {
-                return $carry + $item['stats']['total'];
-            }, 0);
+            $html .= '</table>';
             
-            fputcsv($file, ['RINGKASAN'], ';');
-            fputcsv($file, ['Total Kehadiran', array_sum(array_map(fn($d) => $d['stats']['hadir'], $attendanceData))], ';');
-            fputcsv($file, ['Total Izin', array_sum(array_map(fn($d) => $d['stats']['izin'], $attendanceData))], ';');
-            fputcsv($file, ['Total Sakit', array_sum(array_map(fn($d) => $d['stats']['sakit'], $attendanceData))], ';');
-            fputcsv($file, ['Total Alpha', array_sum(array_map(fn($d) => $d['stats']['alpha'], $attendanceData))], ';');
+            // Summary section
+            $totalHadir = array_sum(array_map(fn($d) => $d['stats']['hadir'], $attendanceData));
+            $totalIzin = array_sum(array_map(fn($d) => $d['stats']['izin'], $attendanceData));
+            $totalSakit = array_sum(array_map(fn($d) => $d['stats']['sakit'], $attendanceData));
+            $totalAlpha = array_sum(array_map(fn($d) => $d['stats']['alpha'], $attendanceData));
+            $totalMahasiswa = count($attendanceData);
             
-            fclose($file);
+            $html .= '<br><br>';
+            $html .= '<table>';
+            $html .= '<tr><td colspan="2" class="summary-header">RINGKASAN STATISTIK</td></tr>';
+            $html .= '<tr><td class="summary-data">Total Mahasiswa</td><td class="summary-data">' . $totalMahasiswa . '</td></tr>';
+            $html .= '<tr><td class="summary-data">Total Kehadiran</td><td class="summary-data">' . $totalHadir . '</td></tr>';
+            $html .= '<tr><td class="summary-data">Total Izin</td><td class="summary-data">' . $totalIzin . '</td></tr>';
+            $html .= '<tr><td class="summary-data">Total Sakit</td><td class="summary-data">' . $totalSakit . '</td></tr>';
+            $html .= '<tr><td class="summary-data">Total Alpha</td><td class="summary-data">' . $totalAlpha . '</td></tr>';
+            $html .= '</table>';
+            
+            $html .= '</body></html>';
+            
+            echo $html;
         };
         
         return response()->streamDownload($callback, $filename, [
-            'Content-Type' => 'text/csv; charset=utf-8',
+            'Content-Type' => 'application/vnd.ms-excel',
             'Content-Disposition' => "attachment; filename=\"$filename\"",
         ]);
     }
